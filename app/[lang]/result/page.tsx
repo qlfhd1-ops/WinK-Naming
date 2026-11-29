@@ -1682,6 +1682,18 @@ export default function ResultPage() {
   const ui = COPY[toUiLang(rawLang)];
   const nx = getNextCopy(lang);
 
+  // 입력 브리프를 그대로 보여 줄 때, 설계 페이지가 한국어로 고정해 둔 값(한국/한글 등)만
+  // 화면 언어에 맞춰 보여 준다. 저장된 값은 바꾸지 않는다.
+  const displayBriefValue = (value?: string): string => {
+    const v = (value ?? "").trim();
+    if (!v) return "-";
+    if (lang === "ko") return v;
+    if (v === "한국" || v === "대한민국") return lang === "ja" ? "韓国" : lang === "zh" ? "韩国" : "Korea";
+    if (v === "한글") return lang === "ja" ? "ハングル" : lang === "zh" ? "韩文" : "Hangul";
+    if (v === "한글+영문") return lang === "ja" ? "ハングル＋英字" : lang === "zh" ? "韩文＋拉丁字母" : "Hangul + Latin";
+    return v;
+  };
+
   const [brief, setBrief] = useState<BriefPayload | null>(null);
   const [briefLoaded, setBriefLoaded] = useState(false);
   const [results, setResults] = useState<NameResult[]>([]);
@@ -2614,8 +2626,8 @@ export default function ResultPage() {
             <div><strong>{ui.purpose}</strong>: {brief?.purpose || "-"}</div>
             <div><strong>{ui.style}</strong>: {brief?.styleKeywords || "-"}</div>
             <div><strong>{ui.avoid}</strong>: {brief?.avoidKeywords || "-"}</div>
-            <div><strong>{ui.country}</strong>: {brief?.targetCountry || "-"}</div>
-            <div><strong>{ui.script}</strong>: {brief?.preferredScript || "-"}</div>
+            <div><strong>{ui.country}</strong>: {displayBriefValue(brief?.targetCountry)}</div>
+            <div><strong>{ui.script}</strong>: {displayBriefValue(brief?.preferredScript)}</div>
             <div><strong>{ui.memo}</strong>: {brief?.memo || "-"}</div>
           </div>
         </section>
