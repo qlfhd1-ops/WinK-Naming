@@ -77,7 +77,8 @@ export async function generateMetadata({
   );
 
   return {
-    title: meta.title,
+    // 루트 레이아웃의 "| 윙크 네이밍" 접미를 붙이지 않는다 — 비한국어 방문자에게 한글이 섞인 제목이 노출되지 않게.
+    title: { absolute: meta.title },
     description: meta.description,
     alternates: {
       canonical: `/${lang}`,
