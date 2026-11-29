@@ -123,6 +123,40 @@ function stripTags(value: unknown): string {
   return value.replace(/<[^>]*>/g, "").slice(0, 500);
 }
 
+// ─── 결과 설명 언어 ───────────────────────────────────────────
+// 이름·표기(name, hanja, english, chinese, japanese_kana …)는 그대로 두고,
+// 사람이 읽는 설명 필드(meaning, story, five_elements …)만 UI 언어로 생성한다.
+const LANG_NAME: Record<string, string> = {
+  ko: "한국어",
+  en: "English",
+  ja: "日本語",
+  zh: "中文",
+  es: "Español",
+  ru: "Русский",
+  fr: "Français",
+  de: "Deutsch",
+  pt: "Português",
+  ar: "العربية",
+  hi: "हिन्दी",
+};
+
+function buildLanguageRule(lang: string): string {
+  if (!lang || lang === "ko") return "";
+  const name = LANG_NAME[lang] ?? lang;
+  return `
+
+[출력 언어 — 최우선 규칙]
+아래 설명 필드는 반드시 ${name}로만 작성하세요. 한국어 문장을 섞으면 안 됩니다: meaning, story, fit_reason, phonetic_harmony, caution, connection_analysis, hanja_meaning, five_elements, yinyang, hanja_strokes.
+- meaning은 ${name}로 쓴 한 줄~두 줄 요약입니다. 한국어 설명을 만든 뒤 번역하지 말고, 처음부터 ${name}로 쓰세요. 첫 문장만 읽어도 이 이름의 뜻이 드러나야 합니다.
+- 표기 필드는 원래 표기를 그대로 유지하세요. 번역·음역·철자 변경 금지: name(설계된 이름), hanja(한자), english(로마자), chinese(중문), chinese_pinyin, japanese_kana, japanese_reading, track, rank_order, risk 필드(low/medium/high), score.
+- JSON 키 이름은 위 영어 키를 그대로 유지하세요.
+- hanja_strokes는 "旻(8획,火,陰)+俊(9획,木,陽)=17획(陽)" 같은 구조를 유지하세요. 한자·기호·"="·"+"·"("·")"는 그대로 두고, 괄호 안의 단위와 설명만 ${name}로 쓰세요. (예: 영문이면 "旻 (8 strokes, Fire, Yin) + 俊 (9 strokes, Wood, Yang) = 17 strokes (Yang)")
+- hanja_meaning은 "旻=가을하늘 민" 같은 "한자=뜻" 구조를 유지하고, 뜻 부분만 ${name}로 쓰세요.
+- five_elements는 "짧은 요약 — 자세한 설명" 형태를 유지하고, 두 부분을 반드시 "—"(em dash 한 글자)로 구분하세요.
+- 사주·오행 같은 한국 성명학 용어는 ${name} 독자가 이해할 수 있게 풀어 쓰세요(필요하면 한자 용어 병기).
+- ${name} 원어민이 자연스럽게 읽는 문장으로 쓰고, 한국어 어순을 그대로 옮긴 어색한 문장은 피하세요.`;
+}
+
 export async function POST(req: Request) {
   try {
     const body = await req.json();
@@ -223,6 +257,14 @@ export async function POST(req: Request) {
     const noExampleLine =
       "\n- 안내 문구·예시에 나온 이름/단어(하늘, 새벽, 민준, 서연, 다온, 하린, 아영, 도윤, 태현, 준혁 등)를 그대로 쓰지 말고, 입력 조건에서 새로 설계할 것.";
 
+    // 결과 설명을 쓸 언어 (ko면 기존과 동일하게 한국어)
+    const outputLangName = LANG_NAME[String(lang)] ?? String(lang);
+    const langLine =
+      String(lang) === "ko"
+        ? `- UI 언어: ${lang}`
+        : `- UI 언어: ${lang} — 여기 설명 필드(meaning, story, fit_reason, phonetic_harmony, caution, connection_analysis, hanja_meaning)는 ${outputLangName}로 작성`;
+
+
     // ─── 사주 오행 계산 (child 또는 birthDate가 입력된 경우 모두 반영) ───
     const sajuText = birthDate
       ? (() => {
@@ -270,7 +312,7 @@ export async function POST(req: Request) {
 - 주 타깃 국가/언어권: ${targetCountry || "글로벌"}
 - 표기 방향: ${preferredScript || "한글+영문 병행"}
 - 추가 요청: ${memo || "없음"}
-- UI 언어: ${lang}
+${langLine}
 ${excludeNames.length > 0 ? `- 제외할 이름 (이미 제안했거나 최근 너무 자주 나온 이름, 반드시 다른 이름 설계): ${excludeNames.join(", ")}` : ""}${varietyLine}${noExampleLine}
 
 [출력 형식 — JSON 배열만, 순수 텍스트로]
@@ -369,7 +411,7 @@ ${excludeNames.length > 0 ? `- 제외할 이름 (이미 제안했거나 최근 �
 - 이름 스타일·분위기 (남성적/여성적/혼용 및 성격): ${styleKeywords || "없음"}
 - 피하고 싶은 느낌: ${avoidKeywords || "없음"}
 - 추가 메모: ${memo || "없음"}
-- UI 언어: ${lang}
+${langLine}
 ${excludeNames.length > 0 ? `- 제외할 이름 (이미 제안했거나 최근 너무 자주 나온 이름, 반드시 다른 이름 설계): ${excludeNames.join(", ")}` : ""}${varietyLine}${noExampleLine}
 ${sajuText ? `\n${sajuText}` : ""}
 
@@ -509,7 +551,7 @@ ${sajuText ? `\n${sajuText}` : ""}
 - 원하는 언어권: ${targetCountry || styleKeywords || "영어권"}
 - 원하는 분위기: ${styleKeywords || "없음"}
 - 추가 메모: ${memo || "없음"}
-- UI 언어: ${lang}
+${langLine}
 ${excludeNames.length > 0 ? `- 제외할 이름 (이미 제안했거나 최근 너무 자주 나온 이름, 반드시 다른 이름 설계): ${excludeNames.join(", ")}` : ""}${varietyLine}${noExampleLine}
 
 [출력 형식 — JSON 배열만, 순수 텍스트로]
@@ -558,7 +600,7 @@ ${excludeNames.length > 0 ? `- 제외할 이름 (이미 제안했거나 최근 �
 - 아이 순서: ${childOrder || "없음"}
 - 생년월일: ${birthDate || "미입력"}
 - 태어난 시간: ${birthTime || "미입력"}
-- UI 언어: ${lang}
+${langLine}
 ${excludeNames.length > 0 ? `- 제외할 이름 (이미 제안했거나 최근 너무 자주 나온 이름, 반드시 다른 이름 설계): ${excludeNames.join(", ")}` : ""}${varietyLine}${noExampleLine}
 ${sajuText ? `\n${sajuText}` : ""}
 
@@ -595,10 +637,14 @@ ${sajuText ? `\n${sajuText}` : ""}
 
     const userPrompt = isBrand ? brandUserPrompt : isKTF ? ktfUserPrompt : isFTK ? ftkUserPrompt : standardUserPrompt;
 
+    // 설명 필드를 UI 언어로 생성하도록 시스템 프롬프트에 출력 언어 규칙을 덧붙인다. (ko는 기존과 동일)
+    const languageRule = buildLanguageRule(String(lang));
+    const finalSystemPrompt = languageRule ? `${systemPrompt}${languageRule}` : systemPrompt;
+
     const streamResponse = await getOpenAI().chat.completions.create({
       model: "gpt-4o",
       messages: [
-        { role: "system", content: systemPrompt },
+        { role: "system", content: finalSystemPrompt },
         { role: "user", content: userPrompt },
       ],
       temperature: 0.75,

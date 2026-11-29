@@ -2969,7 +2969,10 @@ export default function ResultPage() {
                     <div style={{ display: "flex", flexWrap: "wrap", gap: 6, marginBottom: 14 }}>
                       {/* 음절수 — 한글이름은 글자수=음절수, 외국이름은 영문 표기로 */}
                       {/^[\uAC00-\uD7A3]+$/.test(item.name) && (
-                        <span style={chipStyle}>🔤 {item.name.length}음절</span>
+                        <span style={chipStyle}>
+                          🔤 {item.name.length}
+                          {lang === "ko" ? "음절" : lang === "ja" ? "音節" : lang === "zh" ? "音节" : " syllables"}
+                        </span>
                       )}
                       {/* 로마자 / 현지 발음 표기 */}
                       {item.english && item.english !== item.name && (
