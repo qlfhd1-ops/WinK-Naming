@@ -68,6 +68,20 @@ export async function POST(req: Request) {
     const supabase = getAdminClient();
     const month = currentMonth();
 
+    // 같은 결과(brief)에 대해 다시 기록하지 않는다 — 결과 화면을 새로고침하거나
+    // 로그인 후 돌아왔을 때 월 무료 횟수가 중복 차감되는 것을 막는다.
+    if (briefId) {
+      const { data: existing } = await supabase
+        .from("naming_free_usage")
+        .select("id")
+        .eq("user_id", userId)
+        .eq("brief_id", briefId)
+        .limit(1);
+      if (existing && existing.length > 0) {
+        return NextResponse.json({ ok: true, skipped: true, month });
+      }
+    }
+
     const { error } = await supabase.from("naming_free_usage").insert({
       user_id: userId,
       month,

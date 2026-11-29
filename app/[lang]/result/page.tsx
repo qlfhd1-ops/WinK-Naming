@@ -8,6 +8,8 @@ import { AppLang, isSupportedLang } from "@/lib/lang-config";
 import { addCartItem } from "@/lib/cart";
 import { getSessionToken } from "@/lib/session-token";
 import NameGenerationScene from "@/components/NameGenerationScene";
+import ResultPreviewGate from "@/components/ResultPreviewGate";
+import { loadPreview, savePreview } from "@/lib/preview-store";
 import { GENERATION_STEPS } from "@/lib/generation-steps";
 import { PRICING, PACKAGES, CATEGORY_PRICING, SHOW_SEAL, SHOW_NAMEPLATE } from "@/lib/pricing";
 import { trackEvent } from "@/components/GoogleAnalytics";
@@ -1391,6 +1393,24 @@ function normalizeCategory(v: string | null | undefined) {
   return VALID_CATEGORIES.includes(c) ? c : "child";
 }
 
+/** 입력 조건이 같은 설계인지 비교하기 위한 간단한 지문 (미리보기 복원 오용 방지) */
+function briefKey(
+  b:
+    | {
+        category?: string;
+        targetName?: string;
+        familyName?: string;
+        purpose?: string;
+        styleKeywords?: string;
+        birthDate?: string;
+      }
+    | null
+    | undefined
+) {
+  if (!b) return "";
+  return [b.category, b.targetName, b.familyName, b.purpose, b.styleKeywords, b.birthDate ?? ""].join("|");
+}
+
 // ─── Helpers ─────────────────────────────────────────────
 function riskClass(level: RiskLevel) {
   if (level === "low") return "wink-risk-low";
@@ -1745,6 +1765,7 @@ export default function ResultPage() {
 
   const hasCalledGPT = useRef(false);
   const hasCapturedLead = useRef(false);
+  const restoredPreviewRef = useRef(false);
   const supabaseRef = useRef<ReturnType<typeof createClient> | null>(null);
 
   useEffect(() => {
@@ -1868,21 +1889,37 @@ export default function ResultPage() {
     fetchArs();
   }, [briefId, userId]);
 
-  // Load brief from sessionStorage
+  // Load brief — 폼에서 넘어온 sessionStorage가 우선이고, 없으면(이메일 로그인 후 새 탭으로 돌아온 경우 등)
+  // 보관해 둔 미리보기에서 입력 조건을 되살린다. 결과는 같은 설계일 때만 복원한다.
   useEffect(() => {
+    let sessionBrief: BriefPayload | null = null;
     try {
       const saved = sessionStorage.getItem("winkNamingBrief");
-      if (!saved) { setBriefLoaded(true); return; }
-      const parsed = JSON.parse(saved) as BriefPayload;
-      setBrief({ ...parsed, category: normalizeCategory(parsed.category), lang: lang as BriefPayload["lang"] });
+      if (saved) sessionBrief = JSON.parse(saved) as BriefPayload;
     } catch { /* ignore */ }
+
+    const preview = loadPreview<NameResult>();
+    const chosen = sessionBrief ?? preview?.brief ?? null;
+    if (chosen) {
+      setBrief({ ...chosen, category: normalizeCategory(chosen.category), lang: lang as BriefPayload["lang"] });
+    }
+
+    // 로그인 왕복·새 탭으로 돌아와도 이미 만든 이름을 다시 생성하지 않는다.
+    if (preview && preview.results.length > 0 && (!sessionBrief || briefKey(sessionBrief) === briefKey(preview.brief))) {
+      restoredPreviewRef.current = true;
+      setResults(preview.results);
+      setBriefId(preview.briefId || "");
+      setLeadBriefId(preview.leadBriefId || "");
+      hasCalledGPT.current = true;
+    }
+
     setBriefLoaded(true);
   }, [lang]);
 
   // 리드 조기 캡처 — 이름 생성 완료 여부와 무관하게, 폼 제출 즉시 status='started'로 저장.
   // 사용자가 결과를 기다리지 않고 이탈해도 이 row가 남아 대시보드 이탈 추적에 쓰인다.
   useEffect(() => {
-    if (!briefLoaded || !brief || hasCapturedLead.current) return;
+    if (!briefLoaded || !brief || hasCapturedLead.current || restoredPreviewRef.current) return;
     hasCapturedLead.current = true;
     const captureLead = async () => {
       let uid: string | null = null;
@@ -2093,6 +2130,14 @@ export default function ResultPage() {
     // 무한 재시도 루프가 발생한다. 그래서 의도적으로 제외한다.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [brief, results, briefId, leadBriefId, isGenerating, ui.saving, ui.saveDone, ui.saveFailed]);
+
+  // 결과·입력 조건을 브라우저에 보관한다.
+  // 비로그인 방문자가 이메일 로그인을 거쳐 돌아왔을 때(매직링크가 새 탭에서 열린 경우 포함)
+  // 방금 만든 이름을 잃지 않고 바로 보여 주기 위해 localStorage에 남긴다.
+  useEffect(() => {
+    if (!brief || results.length === 0) return;
+    savePreview<NameResult>({ brief, results, briefId, leadBriefId });
+  }, [brief, results, briefId, leadBriefId]);
 
   // Record free usage once briefId is saved, then show privacy → upgrade flow
   useEffect(() => {
@@ -2485,6 +2530,22 @@ export default function ResultPage() {
   }
 
   // ── Main result view ──────────────────────────────────
+
+  // 비로그인 방문자 — 첫 이름만 미리 보여 주고, 나머지는 이메일 인증으로 잠금 해제한다.
+  // (이름이 하나 도착하는 순간부터 게이트로 보여 준다. 생성 중에도 화면이 그대로 열려 있고,
+  //  이메일 인증을 마치면 부모의 로그인 상태 변화로 전체 결과 화면이 이어진다.)
+  if (userLoaded && !userId && results.length > 0) {
+    return (
+      <ResultPreviewGate
+        lang={lang}
+        preview={results[0]}
+        lockedCount={Math.max(results.length - 1, 0)}
+        emailDefault={brief?.guestEmail ?? ""}
+        onGoDesign={() => router.push(`/${lang}/design?type=${brief?.category ?? "child"}`)}
+      />
+    );
+  }
+
   return (
     <>
     {showPrivacyModal && (

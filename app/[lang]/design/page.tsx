@@ -1,10 +1,10 @@
 "use client";
 
 import { FormEvent, useEffect, useState } from "react";
-import { createClient } from "@/lib/supabase/browser";
 import { useParams, useRouter, useSearchParams } from "next/navigation";
 import { AppLang, isSupportedLang } from "@/lib/lang-config";
 import type { BriefPayload } from "@/lib/naming-engine";
+import { clearPreview } from "@/lib/preview-store";
 
 type ValidCategory =
   | "child"
@@ -1980,15 +1980,8 @@ export default function DesignPage() {
   const [isLight, setIsLight] = useState(false);
   const [needsLogo, setNeedsLogo] = useState(false);
 
-  // Auth guard: redirect to login if not authenticated
-  useEffect(() => {
-    const supabase = createClient();
-    supabase.auth.getUser().then(({ data }) => {
-      if (!data.user) {
-        router.replace(`/${lang}/login?next=${encodeURIComponent(`/${lang}/design?type=${category}`)}`);
-      }
-    });
-  }, [lang, category, router]);
+  // 설계 입력은 로그인 없이 시작한다. (이메일은 폼에서 리드 캡처용으로 받고,
+  // 결과 잠금 해제·저장 시점에만 로그인을 요구한다.)
 
   useEffect(() => {
     const check = () => setIsLight(document.documentElement.getAttribute("data-theme") === "light");
@@ -2121,6 +2114,7 @@ export default function DesignPage() {
     };
 
     setError("");
+    clearPreview(); // 새 설계 — 이전 설계의 미리보기가 결과 화면에 되살아나지 않게 한다.
     sessionStorage.setItem("winkNamingBrief", JSON.stringify(payload));
     router.push(`/${lang}/result`);
   };
@@ -2146,6 +2140,7 @@ export default function DesignPage() {
       guestEmail: guestEmail.trim(),
     };
     setError("");
+    clearPreview(); // 새 설계 — 이전 설계의 미리보기가 결과 화면에 되살아나지 않게 한다.
     sessionStorage.setItem("winkNamingBrief", JSON.stringify(payload));
     router.push(`/${lang}/result`);
   };
@@ -2178,6 +2173,7 @@ export default function DesignPage() {
       guestEmail: guestEmail.trim(),
     };
     setError("");
+    clearPreview(); // 새 설계 — 이전 설계의 미리보기가 결과 화면에 되살아나지 않게 한다.
     sessionStorage.setItem("winkNamingBrief", JSON.stringify(payload));
     router.push(`/${lang}/result`);
   };
