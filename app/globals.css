@@ -1725,12 +1725,12 @@ html[data-theme="light"] .wink-bottom-nav {
 
   .lg-mobile-tab {
     flex: 1 1 auto;
-    min-width: 62px;
+    min-width: 68px;
     flex-direction: column;
     gap: 3px;
-    padding: 8px 4px 7px;
-    font-size: 10px;
-    line-height: 1.18;
+    padding: 7px 3px 6px;
+    font-size: 9.5px;
+    line-height: 1.2;
     border-top: 2px solid transparent;
     white-space: normal;
     text-align: center;
