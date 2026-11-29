@@ -10,6 +10,59 @@ type Props = {
   statusMessage?: string;
   stepTag?: string;
   stepSub?: string;
+  /** UI 언어 — fallbackLines가 없을 때 언어별 안내 문구를 고른다 */
+  lang?: string;
+  /** statusMessage가 비어 있는 잠깐을 메우는 언어별 안내 문구(줄 단위) */
+  fallbackLines?: string[];
+};
+
+// statusMessage가 아직 없을 때(생성 시작 직전·완료 직후) 보이는 안내 문구 — UI 언어별
+const DEFAULT_FALLBACK: Record<string, string[]> = {
+  ko: [
+    "이름은 정해진 목록에서 꺼내지는 것이 아니라,",
+    "입력하신 마음과 의미, 성씨와의 흐름 위에",
+    "빛처럼 모여 한 글자씩 선명해지고 있습니다.",
+  ],
+  en: [
+    "Your name is not pulled from a fixed list.",
+    "It gathers like light over the meaning you shared",
+    "and the rhythm of your family name — growing clearer letter by letter.",
+  ],
+  ja: [
+    "名前は決まったリストから選ばれるのではなく、",
+    "入力された思いと意味、姓との流れの上に",
+    "光のように集まり、一字ずつ鮮やかになっています。",
+  ],
+  zh: [
+    "名字并非从固定清单中取出，",
+    "而是在您输入的心意、含义与姓氏的韵律之上，",
+    "如光般汇聚，一笔一字逐渐清晰。",
+  ],
+  es: [
+    "Tu nombre no sale de una lista fija:",
+    "se reúne como luz sobre el sentido y el sentir que compartiste",
+    "y sobre el ritmo de tu apellido, letra a letra.",
+  ],
+  ru: [
+    "Имя не берётся из готового списка —",
+    "оно собирается, как свет, из смысла и чувства, которые вы передали,",
+    "и из ритма вашей фамилии, буква за буквой.",
+  ],
+  fr: [
+    "Votre prénom ne sort pas d'une liste figée :",
+    "il se rassemble comme une lumière à partir du sens que vous avez confié",
+    "et du rythme de votre nom de famille, lettre après lettre.",
+  ],
+  ar: [
+    "لا يُنتقى الاسم من قائمة جاهزة،",
+    "بل يتجمّع كالنور من المعنى والإحساس الذي شاركته،",
+    "ومن إيقاع اسم عائلتك، حرفًا بعد حرف.",
+  ],
+  hi: [
+    "नाम किसी तय सूची से नहीं चुना जाता,",
+    "बल्कि आपके बताए अर्थ और भाव तथा उपनाम की लय पर",
+    "रोशनी की तरह जुड़कर, एक-एक अक्षर में स्पष्ट हो रहा है।",
+  ],
 };
 
 // #1B2A5E navy, #C9A84C gold
@@ -40,6 +93,8 @@ export default function NameGenerationScene({
   statusMessage,
   stepTag,
   stepSub,
+  lang,
+  fallbackLines,
 }: Props) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const rafRef = useRef<number>(0);
@@ -482,13 +537,16 @@ export default function NameGenerationScene({
                 )}
               </span>
             ) : (
-              <>
-                이름은 정해진 목록에서 꺼내지는 것이 아니라,
-                <br />
-                입력하신 마음과 의미, 성씨와의 흐름 위에
-                <br />
-                빛처럼 모여 한 글자씩 선명해지고 있습니다.
-              </>
+              (
+                fallbackLines && fallbackLines.length > 0
+                  ? fallbackLines
+                  : DEFAULT_FALLBACK[lang ?? "ko"] ?? DEFAULT_FALLBACK.en
+              ).map((line, i, arr) => (
+                <span key={i}>
+                  {line}
+                  {i < arr.length - 1 && <br />}
+                </span>
+              ))
             )}
           </div>
         </div>

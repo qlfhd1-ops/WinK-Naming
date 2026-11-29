@@ -2024,10 +2024,8 @@ export default function ResultPage() {
 
               if (incrementalCount === 1) {
                 // 첫 이름 도착 → 씬 완료 애니메이션 후 결과 표시
+                // (진행 문구는 지우지 않는다 — 지우면 잠깐 언어별 안내 문구로 바뀌며 깜빡인다)
                 clearInterval(msgTimer);
-                setProgressMsg("");
-                setStepTag("");
-                setStepSub("");
                 setSceneComplete(true);
                 await new Promise((r) => setTimeout(r, 500));
                 setShowScene(false);
@@ -2038,9 +2036,6 @@ export default function ResultPage() {
             // ── 전체 완료 (fallback + 확정) ───────────────────
             if (payload.done && Array.isArray(payload.results)) {
               clearInterval(msgTimer);
-              setProgressMsg("");
-              setStepTag("");
-              setStepSub("");
               const nameResults = payload.results as NameResult[];
 
               if (incrementalCount === 0) {
@@ -2507,6 +2502,7 @@ export default function ResultPage() {
             statusMessage={progressMsg}
             stepTag={stepTag}
             stepSub={stepSub}
+            lang={lang}
           />
         </div>
       </main>

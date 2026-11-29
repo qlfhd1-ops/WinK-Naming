@@ -3,6 +3,7 @@ import { createClient } from "@supabase/supabase-js";
 import { getFreeLimiter } from "@/lib/upstash";
 import { rateLimit } from "@/lib/rate-limiter";
 import { calcSaju, sajuToPromptText } from "@/lib/saju";
+import { hasHangul, romanizeHangulName } from "@/lib/romanize";
 
 // OpenAI 클라이언트 — 요청 시점에 초기화 (env var 누락 시 모듈 크래시 방지)
 let _openai: OpenAI | null = null;
@@ -121,6 +122,27 @@ function stripExampleParen(text: string): string {
 function stripTags(value: unknown): string {
   if (typeof value !== "string") return "";
   return value.replace(/<[^>]*>/g, "").slice(0, 500);
+}
+
+// ─── 표기 필드 안전망 ─────────────────────────────────────
+// 외국이름→한국이름에서 모델이 english에 원본 영문 이름(Liam)이나 한글(서준)을 그대로 넣는 일이 있어
+// 응답을 내보내기 전에 생성된 한국 이름의 로마자 표기로 바로잡는다.
+function normalizeLatinField(
+  obj: Record<string, unknown>,
+  originalName: string
+): Record<string, unknown> {
+  const name = typeof obj.name === "string" ? obj.name.trim() : "";
+  const english = typeof obj.english === "string" ? obj.english.trim() : "";
+  const squash = (v: string) => v.toLowerCase().replace(/[\s\-.']/g, "");
+  const original = squash(originalName.trim());
+  const originalFirst = squash(originalName.trim().split(/\s+/)[0] ?? "");
+  const englishKey = squash(english);
+  const wrong =
+    !english ||
+    hasHangul(english) ||
+    (original.length > 0 && (englishKey === original || englishKey === originalFirst));
+  if (wrong && name && hasHangul(name)) obj.english = romanizeHangulName(name);
+  return obj;
 }
 
 // ─── 결과 설명 언어 ───────────────────────────────────────────
@@ -259,6 +281,10 @@ export async function POST(req: Request) {
         : "";
     const noExampleLine =
       "\n- 안내 문구·예시에 나온 이름/단어(하늘, 새벽, 민준, 서연, 다온, 하린, 아영, 도윤, 태현, 준혁 등)를 그대로 쓰지 말고, 입력 조건에서 새로 설계할 것.";
+    // 외국이름→한국이름은 자연스러운 한국 이름(도윤·서준 등)을 쓰는 것이 목표이므로,
+    // "예시 이름 금지"를 그대로 적용하면 좋은 이름까지 피한다. 음차 금지 규칙만 남긴다.
+    const ftkNoExampleLine =
+      "\n- 안내 문구·예시로 든 이름(하늘, 새벽, 이안, 하은 등)을 그대로 복사하지 말고, 같은 결의 다른 이름을 조건에 맞게 설계할 것. 자연스러운 한국 이름 자체를 피할 필요는 없고, 위 '제외할 이름' 목록에 있는 이름만 피하세요.";
 
     // 결과 설명을 쓸 언어 (ko면 기존과 동일하게 한국어)
     const outputLangName = LANG_NAME[String(lang)] ?? String(lang);
@@ -357,21 +383,41 @@ ${excludeNames.length > 0 ? `- 제외할 이름 (이미 제안했거나 최근 �
 단순 음차(音借)가 아닌, 원본 이름이 담은 문화·가치관·어원이 한국 이름으로 자연스럽게 이어지도록 설계합니다.
 
 [핵심 설계 원칙]
+0. 단순 음차(音借) 절대 금지 — 가장 중요한 규칙입니다. 원본 외국 이름을 소리 나는 대로 한글로 옮긴 이름은 결과로 절대 내지 마세요.
+   금지 예: Liam→리암, Emma→엠마, Sophia→소피아, Olivia→올리비아, David→데이비드, Michael→마이클, James→제임스, Emily→에밀리, Daniel→다니엘, Alex→알렉스, Chris→크리스, Anna→안나, Maria→마리아, Tom→톰, John→존, Laura→로라
+   이런 표기는 한국에서 이름으로 쓰이지 않는 어색한 외래어입니다. 변환 방식을 '발음대로(By pronunciation)'로 골랐더라도 음차가 아니라, 원본 발음의 첫소리·어감·리듬만 자연스럽게 살린 진짜 한국 이름을 설계하세요.
+   좋은 방향: Liam→이안·도윤·시우·서준, Emma→하은·서연·지안·수아, Sophia→서윤·채원·예린, Olivia→유하·아린·가은, David→도현·지훈·민준, Michael→시온·준서
+   (위 예시는 방향 설명용입니다. 그대로 복사하지 말고, 같은 결의 다른 이름을 조건에 맞게 새로 설계하세요.)
 1. 원본 이름 분석 (필수) — 원본 이름의 언어권·어원·의미·문화적 맥락을 먼저 파악
    예) Emma(독일어 Ermen=전체, 강인함), Liam(아일랜드어, 강한 의지·보호자), Sakura(일본어, 벚꽃)
-2. 발음 기반 한국어 표기 — 원본 발음에 가장 가까운 한글 음절을 선택하되, 발음이 자연스러운 이름 우선
-3. 의미 기반 한국 이름 재설계 — 원본 이름의 뜻을 한자로 재해석하여 새 이름 설계
+2. 실제 한국인이 쓰는 이름 — 반드시 지금 한국에서 실제로 짓고 부르는 자연스럽고 세련된 한국 이름으로 설계하세요. 한자 이름이 기본이고(변환 방식이 '순수 한글 이름'이면 한자 없이 순수 한글 이름으로), 성씨와 붙여 읽었을 때 한국 사람 이름으로 자연스럽게 들려야 합니다.
+   남성 예: 서준·도윤·이안·하준·시우·지훈·민준·예준·주원·건우·지환·태오·시온
+   여성 예: 지안·서연·하은·서윤·지우·채원·수아·지아·예린·아린·다인·윤서·유하
+   중성 예: 지안·하은·시온·다온·유하·은우
+3. 의미 기반 한국 이름 재설계 — 원본 이름의 뜻을 한자로 재해석하여 새 이름 설계 (원본의 어원·인상이 이름의 뜻·스토리에 드러나야 함)
 4. 한자 오행·획수 분석 (필수) — 각 한자의 오행(木火土金水)·획수·음양 반드시 명시
    - 오행 상생: 木→火→土→金→水→木 (권장) / 오행 상극: 가능하면 회피
 5. 성씨 음운 조화 — 성씨가 있을 경우 성씨와의 발음·리듬 조화 최우선
 6. 놀림감·부정적 연상 필터 — 한국어에서 이상하거나 웃음거리가 될 수 있는 조합 완전 배제
-7. 흔한 이름 배제 — 도윤·서준·하준·지우 등 출생 빈출 이름 사용 금지
-8. 3방향 트랙 분리 — rank_order 1=발음 중심(safe), 2=의미 중심(refined), 3=창의 재해석(creative)
+7. 자연스러움 최우선 — 이름만 읽어도 한국 사람 이름이어야 합니다. 어색한 외래어 표기, 성씨와 붙였을 때 굴러가지 않는 조합, 성별과 어긋나는 이름은 버리세요. 빈출 이름이라도 자연스러운 한국 이름이면 좋습니다. 단, 요청에 포함된 '제외할 이름' 목록은 반드시 피하세요.
+8. 3방향 트랙 분리 — rank_order 1=발음 결 살림(safe), 2=의미 중심(refined), 3=창의 재해석(creative)
 
 [트랙별 설계 방향]
-- safe(발음 중심): 원본 이름 발음에 최대한 가까운 한글 이름 (음차 기반, 성씨 조화 포함)
+- safe(발음 결 살림): 원본 이름의 첫소리·모음·어감을 한국 이름의 음운으로 자연스럽게 옮긴 한국식 이름 — 단순 음차 금지. 리암·엠마 같은 표기가 아니라 이안·하은·도윤처럼 실제로 쓰는 이름으로.
 - refined(의미 중심): 원본 이름의 뜻을 한자로 재해석한 완전한 한국 이름 (발음 유사성 불필요)
 - creative(창의 재해석): 원본 이름의 문화·정서를 한국적 감성으로 새롭게 변환 (발음·의미 모두 자유롭게)
+
+[로마자 표기 규칙 — 필수]
+- english 필드에 원본 외국 이름(Liam, Emma …)을 그대로 적지 마세요. 반드시 생성한 한국 이름의 표준 한국식 로마자 표기를 적습니다.
+  예) 서준→Seo-jun, 도윤→Do-yun, 지안→Ji-an, 하은→Ha-eun, 이안→I-an, 시우→Si-u, 채원→Chae-won
+- 음절은 하이픈으로 잇고 각 음절 첫 글자만 대문자로 씁니다(Seo-jun O / Seojun X / seo-jun X). 성씨가 주어지면 'Kim Seo-jun'처럼 성을 앞에 붙여 씁니다.
+- chinese는 생성한 한국 이름 한자의 중국어 독음, chinese_pinyin은 그 병음입니다. 원본 영문 이름을 넣지 마세요.
+- japanese_kana는 생성한 한국 이름의 가나 표기(예: ソジュン), japanese_reading은 그 로마자 읽기입니다.
+
+[출력 전 자기 점검 — 반드시]
+- name이 원본 이름을 한글로 음차한 것(리암·엠마·소피아 …)인가? → 버리고 다시 설계하세요.
+- english가 원본 영문 이름과 같은가? → 한국 이름의 로마자 표기로 고치세요.
+- 세 후보가 모두 실제 한국인이 쓸 법한 자연스러운 이름인가? → 아니라면 다시 설계하세요.
 
 [언어권별 문화 분석 가이드]
 - 영어권: 성경 어원(히브리어), 라틴어, 게르만어 계열 구분하여 어원 의미 파악
@@ -410,12 +456,12 @@ ${excludeNames.length > 0 ? `- 제외할 이름 (이미 제안했거나 최근 �
 - 성씨: ${familyName || "없음"}
 - 국적/출신 국가: ${originCountry || "미지정"} ← 명시된 경우 이 국가의 언어·문화권을 기준으로 어원·의미를 분석할 것
 - 성별: ${gender || "미지정"} ← 반드시 이 성별에 맞는 한자·음운으로 설계할 것
-- 변환 방향/방법: ${purpose || "없음"} (발음대로 / 의미 기반 / 혼합)
+- 변환 방식 선택: ${purpose || "없음"} ← 이 문구는 설계 방향일 뿐입니다. '발음대로(By pronunciation)'를 골랐더라도 원본 이름을 한글 음차(리암·엠마)하라는 뜻이 아닙니다.
 - 이름 스타일·분위기 (남성적/여성적/혼용 및 성격): ${styleKeywords || "없음"}
 - 피하고 싶은 느낌: ${avoidKeywords || "없음"}
 - 추가 메모: ${memo || "없음"}
 ${langLine}
-${excludeNames.length > 0 ? `- 제외할 이름 (이미 제안했거나 최근 너무 자주 나온 이름, 반드시 다른 이름 설계): ${excludeNames.join(", ")}` : ""}${varietyLine}${noExampleLine}
+${excludeNames.length > 0 ? `- 제외할 이름 (이미 제안했거나 최근 너무 자주 나온 이름, 반드시 다른 이름 설계): ${excludeNames.join(", ")}` : ""}${varietyLine}${ftkNoExampleLine}
 ${sajuText ? `\n${sajuText}` : ""}
 
 [출력 형식 — JSON 배열만, 순수 텍스트로]
@@ -423,20 +469,20 @@ ${sajuText ? `\n${sajuText}` : ""}
   {
     "rank_order": 1,
     "track": "safe",
-    "name": "한글이름",
+    "name": "한국 이름 — 실제 한국인이 쓰는 자연스러운 이름 (절대 금지: 리암·엠마 같은 음차)",
     "hanja": "漢字 (해당 없으면 빈 문자열)",
     "hanja_meaning": "한자 각 글자의 뜻을 구체적으로 (예: 旻=가을하늘 민 — 넓고 높은 가을 하늘, 俊=준걸 준 — 재능이 빼어난 사람)",
     "hanja_strokes": "획수 상세 (예: 旻(8획,火,陰)+俊(9획,木,陽)=17획(陽))",
     "five_elements": "오행 분석 (예: 火木 상생 — 화생목(火生木) / 발음오행: ㅁ(水)·ㅈ(金) 상생)",
     "yinyang": "음양 판단 (예: 陽 — 총획 17획 홀수)",
-    "english": "로마자 표기 (원본 이름 발음 기준)",
-    "chinese": "중문 표기",
-    "chinese_pinyin": "병음",
-    "japanese_kana": "가나 표기",
-    "japanese_reading": "로마자 읽기",
+    "english": "생성한 한국 이름의 한국식 로마자 표기 (예: Seo-jun) — 원본 영문 이름을 그대로 쓰면 안 됨",
+    "chinese": "한국 이름 한자의 중국어 독음 (예: 徐俊)",
+    "chinese_pinyin": "위 중국어 독음의 병음",
+    "japanese_kana": "한국 이름의 가나 표기 (예: ソジュン)",
+    "japanese_reading": "가나 표기의 로마자 읽기",
     "meaning": "이름 전체의 뜻을 구체적으로 (3-4문장, 필수): (1)각 한자/음절이 담은 뜻 (2)그 뜻들이 합쳐졌을 때의 전체 의미 (3)원본 외국 이름의 어원·의미와 정확히 어떻게 연결되는지 — '좋은 이름입니다' 같은 추상적 서술 금지, 반드시 구체적 근거 제시",
-    "story": "원본 이름 어원 분석 → 한국 이름 설계 과정 상세 설명 (3-4문장): 원본 언어권 문화·어원 → 한자 선택 이유 → 오행·획수·성씨 조화 → (생년월일 입력 시) 사주 오행 보완 반영",
-    "fit_reason": "이 트랙(발음 중심)으로 선정한 이유 (1-2문장)",
+    "story": "원본 이름 어원 분석 → 한국 이름 설계 과정 상세 설명 (3-4문장): 원본 언어권 문화·어원 → 단순 음차를 피하고 어떤 음운·어감을 살렸는지 → 한자 선택 이유 → 오행·획수·성씨 조화 → (생년월일 입력 시) 사주 오행 보완 반영",
+    "fit_reason": "이 트랙(발음 결 살림)으로 선정한 이유 (1-2문장)",
     "phonetic_harmony": "성씨+이름 음운 조화 분석 (1문장)",
     "teasing_risk": "low",
     "similarity_risk": "low",
@@ -703,7 +749,7 @@ ${sajuText ? `\n${sajuText}` : ""}
                   // name 객체 하나 완성 → 즉시 파싱 후 전송
                   const objStr = fullText.slice(objectStart);
                   try {
-                    const nameObj = JSON.parse(objStr);
+                    const nameObj = normalizeLatinField(JSON.parse(objStr), String(targetName ?? ""));
                     controller.enqueue(
                       encoder.encode(
                         `data: ${JSON.stringify({ name: nameObj, index: namesSent })}\n\n`
@@ -723,7 +769,9 @@ ${sajuText ? `\n${sajuText}` : ""}
             .replace(/^```(?:json)?\s*/i, "")
             .replace(/```\s*$/i, "")
             .trim();
-          const results = JSON.parse(cleaned);
+          const results = (JSON.parse(cleaned) as Array<Record<string, unknown>>).map((r) =>
+            r && typeof r === "object" ? normalizeLatinField(r, String(targetName ?? "")) : r
+          );
           controller.enqueue(
             encoder.encode(`data: ${JSON.stringify({ done: true, results })}\n\n`)
           );

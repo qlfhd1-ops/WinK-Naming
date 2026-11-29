@@ -362,7 +362,10 @@ function oneLine(text?: string): string {
   const cut = raw.slice(0, 150);
   const ends = [". ", "。", "！", "？", "! ", "? "].map((sep) => cut.lastIndexOf(sep));
   const end = Math.max(...ends);
-  return `${(end > 40 ? cut.slice(0, end + 1) : cut).trim()}…`;
+  const body = end > 40 ? cut.slice(0, end + 1) : cut;
+  // 마침표·쉼표 뒤에 말줄임표가 붙어 "peace.…"처럼 보이지 않게 꼬리 문장부호를 정리한다.
+  const trimmed = body.replace(/[\s.,;:·、，．]+$/u, "").replace(/[.。·]+$/u, "").trim();
+  return `${trimmed || body.trim()}…`;
 }
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
