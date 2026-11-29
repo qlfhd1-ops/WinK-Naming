@@ -1412,6 +1412,16 @@ function briefKey(
 }
 
 // ─── Helpers ─────────────────────────────────────────────
+/** 칩에 넣을 짧은 문구 — 단어 중간에서 끊기지 않게 자르고 말줄임표를 붙인다. */
+function clipChip(text: string, max = 20): string {
+  const raw = (text ?? "").replace(/\s+/g, " ").trim();
+  if (raw.length <= max) return raw;
+  const cut = raw.slice(0, max);
+  const space = cut.lastIndexOf(" ");
+  const body = space > max * 0.5 ? cut.slice(0, space) : cut;
+  return `${body.replace(/[\s.,;:·、，．]+$/u, "") || body}…`;
+}
+
 function riskClass(level: RiskLevel) {
   if (level === "low") return "wink-risk-low";
   if (level === "medium") return "wink-risk-medium";
@@ -2993,7 +3003,7 @@ export default function ResultPage() {
                         <span style={chipStyle}>✦ {item.hanja_strokes.split("=")[1]?.trim() ?? item.hanja_strokes.slice(0, 12)}</span>
                       )}
                       {item.phonetic_harmony && (
-                        <span style={chipStyle}>◎ {item.phonetic_harmony.slice(0, 20)}</span>
+                        <span style={chipStyle}>◎ {clipChip(item.phonetic_harmony)}</span>
                       )}
                     </div>
                   </div>
