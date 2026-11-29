@@ -151,9 +151,12 @@ function buildLanguageRule(lang: string): string {
 - 표기 필드는 원래 표기를 그대로 유지하세요. 번역·음역·철자 변경 금지: name(설계된 이름), hanja(한자), english(로마자), chinese(중문), chinese_pinyin, japanese_kana, japanese_reading, track, rank_order, risk 필드(low/medium/high), score.
 - JSON 키 이름은 위 영어 키를 그대로 유지하세요.
 - hanja_strokes는 "旻(8획,火,陰)+俊(9획,木,陽)=17획(陽)" 같은 구조를 유지하세요. 한자·기호·"="·"+"·"("·")"는 그대로 두고, 괄호 안의 단위와 설명만 ${name}로 쓰세요. (예: 영문이면 "旻 (8 strokes, Fire, Yin) + 俊 (9 strokes, Wood, Yang) = 17 strokes (Yang)")
-- hanja_meaning은 "旻=가을하늘 민" 같은 "한자=뜻" 구조를 유지하고, 뜻 부분만 ${name}로 쓰세요.
-- five_elements는 "짧은 요약 — 자세한 설명" 형태를 유지하고, 두 부분을 반드시 "—"(em dash 한 글자)로 구분하세요.
+- hanja_meaning은 "한자=뜻" 구조만 유지하고, 뜻 부분은 한국어 독음 없이 ${name}로만 쓰세요. (예: 영문이면 "俊 = outstanding person; 旻 = vast autumn sky")
+- five_elements는 "짧은 요약 — 자세한 설명" 형태를 유지하고, 두 부분을 반드시 "—"(em dash 한 글자)로 구분하세요. 요약 부분도 ${name}로 쓰세요. (예: 영문이면 "Wood and Fire in support — the hanja Wood and Fire reinforce each other, and the phonetic consonants ㅁ (Water) and ㅈ (Metal) are complementary as well.")
 - 사주·오행 같은 한국 성명학 용어는 ${name} 독자가 이해할 수 있게 풀어 쓰세요(필요하면 한자 용어 병기).
+- [한글 금지] 위 설명 필드에는 한글 음절을 쓰지 마세요. 이름(name)·한자(hanja) 자체를 인용할 때만 한글을 씁니다. "획", "상생", "상극", "음양", "오행", "발음오행", "가을하늘", "준걸" 같은 한국어 단어를 그대로 넣지 말고 ${name} 단어로 바꾸세요. (자음 기호 ㄱ·ㅁ·ㅈ 같은 표음 기호는 그대로 써도 됩니다.)
+- 위 필드별 예시는 English 기준입니다. ${name}에서는 같은 구조·같은 정보를 ${name}로 쓰세요.
+- 출력 형식 안내에 적힌 한국어 예시("예: 旻=가을하늘 민 — 넓고 높은 가을 하늘" 같은 문구)는 형식 참고일 뿐입니다. 그 문구를 그대로 옮기지 말고 같은 정보를 ${name}로 새로 쓰세요.
 - ${name} 원어민이 자연스럽게 읽는 문장으로 쓰고, 한국어 어순을 그대로 옮긴 어색한 문장은 피하세요.`;
 }
 
