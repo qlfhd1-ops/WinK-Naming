@@ -15,7 +15,7 @@ export const HOME_COPY = {
       "self":         { label: "개명·나에게",    sub: "본인 개명" },
       "stage":        { label: "활동명·예명",    sub: "크리에이터 예명" },
       "pet":          { label: "반려동물",        sub: "반려견·반려묘" },
-      "foreign":      { label: "외국 이름",       sub: "한국→외국이름" },
+      "foreign":      { label: "글로벌 이름",     sub: "한국 이름 → 영문·글로벌" },
       "goods":        { label: "도장·굿즈",       sub: "도장·문패·선물" },
     },
     ctaLabels: {
@@ -45,7 +45,7 @@ export const HOME_COPY = {
       "self":         { label: "Rename / Myself", sub: "Personal rename" },
       "stage":        { label: "Stage Name",      sub: "Creator alias" },
       "pet":          { label: "Pet Name",        sub: "Dog · Cat · Other" },
-      "foreign":      { label: "Foreign Name",    sub: "Korean → Foreign" },
+      "foreign":      { label: "Global Name",   sub: "Korean → Global" },
       "goods":        { label: "Stamp · Goods",   sub: "Stamp · Nameplate" },
     },
     ctaLabels: {
@@ -75,7 +75,7 @@ export const HOME_COPY = {
       "self":         { label: "改名·为自己",   sub: "本人改名" },
       "stage":        { label: "艺名·活动名",   sub: "创作者艺名" },
       "pet":          { label: "宠物名字",     sub: "狗·猫·其他" },
-      "foreign":      { label: "外国名字",     sub: "韩国→外国名字" },
+      "foreign":      { label: "全球名字",     sub: "韩国 → 全球" },
       "goods":        { label: "印章·商品",    sub: "印章·门牌·礼品" },
     },
     ctaLabels: {
@@ -105,7 +105,7 @@ export const HOME_COPY = {
       "self":         { label: "改名·自分",    sub: "本人改名" },
       "stage":        { label: "活動名·芸名",  sub: "クリエイター芸名" },
       "pet":          { label: "ペット名",     sub: "犬·猫·その他" },
-      "foreign":      { label: "外国名",       sub: "韓国→外国名" },
+      "foreign":      { label: "グローバル名",  sub: "韓国 → グローバル" },
       "goods":        { label: "印鑑·グッズ",  sub: "印鑑·表札·贈り物" },
     },
     ctaLabels: {
@@ -135,7 +135,7 @@ export const HOME_COPY = {
       "self":         { label: "Cambio de nombre",  sub: "Para mí" },
       "stage":        { label: "Nombre artístico",  sub: "Creador" },
       "pet":          { label: "Nombre de mascota", sub: "Perro · Gato" },
-      "foreign":      { label: "Nombre extranjero", sub: "Coreano → Extranjero" },
+      "foreign":      { label: "Nombre global", sub: "Coreano → Global" },
       "goods":        { label: "Sello · Artículos", sub: "Sello · Placa" },
     },
     ctaLabels: {
@@ -165,7 +165,7 @@ export const HOME_COPY = {
       "self":         { label: "Changement de nom", sub: "Pour moi" },
       "stage":        { label: "Nom de scène",      sub: "Créateur" },
       "pet":          { label: "Prénom animal",     sub: "Chien · Chat" },
-      "foreign":      { label: "Prénom étranger",   sub: "Coréen → Étranger" },
+      "foreign":      { label: "Nom international", sub: "Coréen → International" },
       "goods":        { label: "Sceau · Articles",  sub: "Sceau · Plaque" },
     },
     ctaLabels: {
@@ -195,7 +195,7 @@ export const HOME_COPY = {
       "self":         { label: "Смена имени",       sub: "Для себя" },
       "stage":        { label: "Псевдоним",         sub: "Для творчества" },
       "pet":          { label: "Кличка питомца",    sub: "Собака · Кошка" },
-      "foreign":      { label: "Иностранное имя",   sub: "Корейское → Иностранное" },
+      "foreign":      { label: "Имя для мира",    sub: "Корейское → Международное" },
       "goods":        { label: "Печать · Сувениры", sub: "Печать · Табличка" },
     },
     ctaLabels: {
@@ -225,7 +225,7 @@ export const HOME_COPY = {
       "self":         { label: "تغيير الاسم",     sub: "لنفسي" },
       "stage":        { label: "اسم فني",         sub: "للمبدعين" },
       "pet":          { label: "اسم الحيوان",     sub: "كلب · قطة" },
-      "foreign":      { label: "الاسم الأجنبي",   sub: "كوري → أجنبي" },
+      "foreign":      { label: "اسم عالمي",     sub: "كوري → عالمي" },
       "goods":        { label: "ختم · بضائع",     sub: "ختم · لافتة" },
     },
     ctaLabels: {
@@ -255,7 +255,7 @@ export const HOME_COPY = {
       "self":         { label: "नाम परिवर्तन",     sub: "स्वयं के लिए" },
       "stage":        { label: "स्टेज नाम",        sub: "क्रिएटर्स के लिए" },
       "pet":          { label: "पालतू का नाम",     sub: "कुत्ता · बिल्ली" },
-      "foreign":      { label: "विदेशी नाम",       sub: "कोरियाई → विदेशी" },
+      "foreign":      { label: "वैश्विक नाम",     sub: "कोरियाई → वैश्विक" },
       "goods":        { label: "स्टाम्प · वस्तुएं", sub: "स्टाम्प · नेमप्लेट" },
     },
     ctaLabels: {

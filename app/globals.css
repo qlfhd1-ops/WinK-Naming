@@ -1601,6 +1601,10 @@ html[data-theme="light"] .wink-bottom-nav {
 }
 
 /* ── 하단 고정 카테고리 바 (전 화면) ── */
+/* 페이지 본문이 고정 바에 가리지 않도록 확보하는 하단 여백 */
+.lg-home-root {
+  padding-bottom: 76px;
+}
 .lg-mobile-tabs {
   display: flex;
   position: fixed;
@@ -1702,18 +1706,37 @@ html[data-theme="light"] .wink-bottom-nav {
     flex: 0 0 100%;
   }
 
-  /* 모바일: 탭바 세로 배치 */
+  /* 모바일: 탭바 세로 배치 + 좌우 터치 스크롤(390px 폭에서 7개 탭이 잘리지 않게) */
   .lg-mobile-tabs {
-    justify-content: stretch;
+    justify-content: flex-start;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    scroll-snap-type: x proximity;
+    padding-left: 4px;
+    padding-right: 4px;
+  }
+
+  .lg-mobile-tabs::-webkit-scrollbar {
+    display: none;
   }
 
   .lg-mobile-tab {
-    flex: 1;
+    flex: 1 1 auto;
+    min-width: 62px;
     flex-direction: column;
     gap: 3px;
-    padding: 10px 4px 8px;
+    padding: 8px 4px 7px;
     font-size: 10px;
+    line-height: 1.18;
     border-top: 2px solid transparent;
+    white-space: normal;
+    text-align: center;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+    scroll-snap-align: start;
   }
 
   .lg-mobile-tab.active {
@@ -1725,6 +1748,10 @@ html[data-theme="light"] .wink-bottom-nav {
   .lg-mobile-tab-emoji {
     font-size: 20px;
     line-height: 1;
+  }
+
+  .lg-home-root {
+    padding-bottom: calc(78px + env(safe-area-inset-bottom));
   }
 
   /* 카테고리 바: 모바일에서 숨김 (하단 탭바로 대체) */
