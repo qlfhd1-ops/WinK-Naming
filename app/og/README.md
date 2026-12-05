@@ -46,6 +46,6 @@ pyftsubset NotoSansKR-Regular.ttf --text-file=chars.txt \
 
 ## 아랍어(RTL) 주의
 
-Satori는 아랍어 글자를 잇는(형태 변형) 처리는 하지만 **어절 순서를 뒤집지 않는다.**
-`OgImage.tsx`의 `Line` 컴포넌트가 어절을 나눠 `flex-direction: row-reverse`로 배치해 오른쪽부터 읽히게 한다.
+Satori는 아랍어 글자를 잇는(형태 변형) 처리와 문장부호 위치는 맞추지만, **어절 순서는 뒤집지 않는다**(논리 순서대로 왼쪽부터 그림).
+`OgImage.tsx`의 `Line` 컴포넌트가 RTL 문구의 어절을 뒤집어 한 줄로 그려 오른쪽부터 읽히게 한다.
 아랍어 문구를 고칠 때도 이 경로를 그대로 쓰면 된다.

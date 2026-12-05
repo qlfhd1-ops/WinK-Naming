@@ -30,37 +30,14 @@ export function OgImage({ lang, logo }: { lang: AppLang; logo: string }) {
 
   /**
    * Satori는 아랍어 어절 순서를 뒤집지 않고 논리 순서 그대로 왼쪽부터 그린다.
-   * 어절을 나눠 row-reverse 로 배치하면 오른쪽에서 왼쪽으로 읽히는 올바른 줄이 된다.
+   * (글자 잇기·문장부호 위치는 처리하지만 어절 순서는 그대로다.)
+   * 그래서 RTL 문구는 어절을 뒤집어 한 줄 텍스트로 그린다 — 오른쪽부터 읽히는 올바른 줄이 된다.
    */
-  const Line = ({
-    text,
-    style,
-  }: {
-    text: string;
-    style?: React.CSSProperties;
-  }) => {
-    if (!rtl) return <div style={{ display: "flex", ...style }}>{text}</div>;
-    return (
-      <div
-        style={{
-          display: "flex",
-          flexDirection: "row-reverse",
-          justifyContent: "flex-start",
-          gap: "0.26em",
-          ...style,
-        }}
-      >
-        {text
-          .split(" ")
-          .filter(Boolean)
-          .map((word, i) => (
-            <div key={i} style={{ display: "flex" }}>
-              {word}
-            </div>
-          ))}
-      </div>
-    );
-  };
+  const Line = ({ text, style }: { text: string; style?: React.CSSProperties }) => (
+    <div style={{ display: "flex", ...style }}>
+      {rtl ? text.split(" ").filter(Boolean).reverse().join(" ") : text}
+    </div>
+  );
 
   return (
     <div
