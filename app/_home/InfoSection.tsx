@@ -16,7 +16,7 @@ export function InfoSection({ copy, lang }: { copy: HomeCopy; lang: Lang }) {
       <div className="lg-section">
         <div style={{ textAlign: "center", marginBottom: 36 }}>
           <div style={{ fontSize: 11, color: "#C9A84C", fontWeight: 700, letterSpacing: "0.16em", textTransform: "uppercase", marginBottom: 10 }}>
-            REFERENCE · 참고 자료
+            {lang === "ko" ? "REFERENCE · 참고 자료" : lang === "vi" ? "REFERENCE · Tài liệu tham khảo" : "REFERENCE"}
           </div>
           <h2 style={{ margin: 0, fontSize: "clamp(24px,2.8vw,36px)", fontWeight: 900, color: "#111111", fontFamily: serif, letterSpacing: "-0.02em", lineHeight: 1.2 }}>
             {copy.infoTitle}

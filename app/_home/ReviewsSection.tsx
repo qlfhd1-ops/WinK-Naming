@@ -85,7 +85,7 @@ export function ReviewsSection({ copy, lang }: { copy: HomeCopy; lang: Lang }) {
       <div className="lg-section">
         <div style={{ textAlign: "center", marginBottom: 36 }}>
           <div style={{ fontSize: 11, color: "#C9A84C", fontWeight: 700, letterSpacing: "0.16em", textTransform: "uppercase", marginBottom: 10 }}>
-            REVIEWS · 고객 후기
+            {lang === "ko" ? "REVIEWS · 고객 후기" : lang === "vi" ? "REVIEWS · Đánh giá khách hàng" : "REVIEWS"}
           </div>
           <h2 style={{ margin: 0, fontSize: "clamp(22px,2.6vw,34px)", fontWeight: 900, color: "#111111", fontFamily: serif, letterSpacing: "-0.02em", lineHeight: 1.2 }}>
             {copy.reviewsTitle}

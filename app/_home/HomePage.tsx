@@ -226,8 +226,8 @@ export default function HomePage({ initialLang }: { initialLang?: Lang }) {
           </div>
           {selectedId === "korean-name" && (
             <div style={{ marginTop: 12, textAlign: "center", lineHeight: 2 }}>
-              <div style={{ fontSize: 11, color: "#999999" }}><span style={{ color: "#C9A84C" }}>✦</span> 성씨 포함 또는 이름만도 설계 가능합니다</div>
-              <div style={{ fontSize: 11, color: "#999999" }}><span style={{ color: "#C9A84C" }}>✦</span> 스승님·가족의 성씨를 이어받아 지을 수도 있어요</div>
+              <div style={{ fontSize: 11, color: "#999999" }}><span style={{ color: "#C9A84C" }}>✦</span> {lang === "ko" ? "성씨 포함 또는 이름만도 설계 가능합니다" : lang === "vi" ? "Có thể thiết kế kèm họ hoặc chỉ với tên riêng" : "Design with or without a family name"}</div>
+              <div style={{ fontSize: 11, color: "#999999" }}><span style={{ color: "#C9A84C" }}>✦</span> {lang === "ko" ? "스승님·가족의 성씨를 이어받아 지을 수도 있어요" : lang === "vi" ? "Có thể dùng họ của thầy cô hoặc gia đình để đặt tên" : "You may also carry on a mentor's or family's surname"}</div>
             </div>
           )}
         </div>
