@@ -4000,6 +4000,7 @@ export default function ResultPage() {
                 <div className="wink-result-text" style={{ marginBottom: 8, opacity: 0.75 }}>
                   {lang === "ko"
                     ? "선택하신 이름을 아래 방법으로 전송받으실 수 있습니다."
+                    : lang === "vi" ? "Bạn có thể nhận tên đã chọn bằng cách thuận tiện nhất bên dưới."
                     : "Receive your selected name via your preferred method."}
                 </div>
                 <button
@@ -4094,6 +4095,8 @@ export default function ResultPage() {
             <div className="wink-result-text" style={{ fontSize: 15, lineHeight: 1.9, whiteSpace: "pre-line" }}>
               {lang === "ko"
                 ? `결제를 통해 만족스러운 결과와 차원이 다른 서비스를 만나보세요.\n\n한 번에 2개씩 작명되고, 선택받은 이름은 이름 선물카드와 이미지 다운로드가 가능해집니다.\n원하는 이름이 설계될 때까지 최선을 다하겠습니다.`
+                : lang === "vi"
+                  ? "Nâng cấp để nhận 2 tên mỗi lần, thiệp quà tặng tên, tải ảnh và hỗ trợ thiết kế lại.\nTụi mình sẽ tiếp tục thiết kế cho đến khi bạn thật sự hài lòng."
                 : "Upgrade to access 2 names at once, name gift cards, image downloads, and redesign support.\nWe'll keep designing until you love your name."}
             </div>
             <button
