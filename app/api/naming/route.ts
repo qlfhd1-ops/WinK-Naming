@@ -187,7 +187,9 @@ function buildLanguageRule(lang: string): string {
 - Trong pronunciation, phonetic_harmony và caution, hãy giải thích cách người Việt đọc tên Hàn Quốc theo âm tiết Latinh và những dấu thanh cần lưu ý (ví dụ: Do-yun đọc như "Đô-yun").
 - Nếu tên có nguy cơ bị trêu ở Việt Nam hoặc gợi liên tưởng không hay trong tiếng Việt (đồng âm, từ ngữ thô, liên tưởng buồn), hãy nói rõ trong teasing_risk và caution; nếu không có thì ghi là không có.
 - Trong hanja_meaning và five_elements, dùng từ ngữ phổ thông mà người Việt hiểu được (Âm dương, Ngũ hành, Hành Mộc/Hỏa/Thổ/Kim/Thủy), kèm thuật ngữ Hán trong ngoặc khi cần.
-- Giữ nguyên cách viết tên (name), chữ Hán (hanja) và phiên âm Latinh (english) theo chuẩn Hàn Quốc; chỉ các câu giải thích mới viết bằng tiếng Việt.` : ""}`;
+- Giữ nguyên cách viết tên (name), chữ Hán (hanja) và phiên âm Latinh (english) theo chuẩn Hàn Quốc; chỉ các câu giải thích mới viết bằng tiếng Việt.
+- hanja_strokes viết đúng dạng tiếng Việt: "金(8 nét, Kim, Dương)+露(21 nét, Thủy, Âm)=41 nét (Dương)". Tuyệt đối không dùng chữ "획"; dùng "nét", tên hành bằng tiếng Việt (Kim/Mộc/Thủy/Hỏa/Thổ) và "Âm"/"Dương".
+- yinyang viết đúng dạng: "Dương — tổng 41 nét, số lẻ" hoặc "Âm — tổng 24 nét, số chẵn".` : ""}`;
 }
 
 export async function POST(req: Request) {
