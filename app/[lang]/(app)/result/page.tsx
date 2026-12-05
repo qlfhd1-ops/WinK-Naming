@@ -1652,6 +1652,27 @@ const NEXT_STEP_COPY: Record<string, NextCopy> = {
     shortlistSaved: "Saved to shortlist", shortlistDup: "Already in shortlist",
     details: "View details ▾", collapse: "Collapse ▲",
   },
+  vi: {
+    chosen: (n) => `✓ Bạn đã chọn '${n}'`,
+    cardTitle: "Thẻ tên của bạn đã sẵn sàng",
+    cardDesc: "Tụi mình sẽ gửi email thẻ tên có cách viết tiếng Anh, tiếng Trung và tiếng Nhật. Bạn cũng có thể lưu thành ảnh để chia sẻ với bạn bè.",
+    sendBtn: (n) => `✉ Gửi thẻ tên '${n}' qua email`, sending: "Đang gửi...",
+    once: "Thẻ tên chỉ được gửi một lần. Chọn cái tên bạn thích rồi nhấn — thẻ sẽ được gửi với đúng tên bạn đã chọn.",
+    sendTo: (e) => `Sẽ gửi đến ${e}`, emailPh: "Địa chỉ email nhận thẻ",
+    previewBtn: "🪪 Xem trước & lưu thành ảnh",
+    sent: (e, n) => `✓ Đã gửi thẻ tên '${n}' đến ${e}. Hãy kiểm tra hộp thư (cả thư rác).`,
+    failed: "Không gửi được. Vui lòng thử lại sau một lúc.", invalid: "Vui lòng nhập địa chỉ email hợp lệ.",
+    already: (n, e) => `Thẻ tên '${n}' đã được gửi đến ${e} rồi. Mỗi thẻ chỉ gửi một lần. Bạn có thể lưu các tên khác thành ảnh từ phần xem trước bên dưới.`,
+    revTitle: "Bạn có hài lòng với tên Hàn Quốc này?",
+    revSub: "Một đánh giá ngắn và chân thật sẽ rất có ý nghĩa — chỉ mất chưa đến 30 giây và giúp những người đang tìm tên khác 🙏",
+    revTap: "Chạm vào một ngôi sao để bắt đầu",
+    revLoginHint: "Đăng nhập bằng email để viết đánh giá (không cần mật khẩu — chỉ một liên kết an toàn).",
+    loginSent: (e) => `Tụi mình đã gửi liên kết đăng nhập đến ${e}. Hãy nhấn liên kết trong email — giữ tab này mở, biểu mẫu đánh giá sẽ tự mở sau khi bạn đăng nhập.`,
+    loginReview: "Đăng nhập & đánh giá", revEmailPh: "Địa chỉ email", sendingShort: "Đang gửi...",
+    previewCardBtn: "🪪 Xem trước thẻ tên", shortlist: "Lưu vào danh sách rút gọn",
+    shortlistSaved: "Đã lưu vào danh sách rút gọn", shortlistDup: "Đã có trong danh sách rút gọn",
+    details: "Xem chi tiết ▾", collapse: "Thu gọn ▲",
+  },
   ja: {
     chosen: (n) => `✓ 「${n}」を選びました`,
     cardTitle: "名前カードが完成しました",
@@ -3134,7 +3155,7 @@ export default function ResultPage() {
                       {/^[\uAC00-\uD7A3]+$/.test(item.name) && (
                         <span style={chipStyle}>
                           🔤 {item.name.length}
-                          {lang === "ko" ? "음절" : lang === "ja" ? "音節" : lang === "zh" ? "音节" : " syllables"}
+                          {lang === "ko" ? "음절" : lang === "ja" ? "音節" : lang === "zh" ? "音节" : lang === "vi" ? " âm tiết" : " syllables"}
                         </span>
                       )}
                       {/* 로마자 / 현지 발음 표기 */}
@@ -3562,7 +3583,7 @@ export default function ResultPage() {
                 }}>✓</div>
                 <div>
                   <div style={{ fontSize: 14, fontWeight: 700, color: "var(--gold-main)" }}>
-                    {lang === "ko" ? "이름이 선택되었습니다" : "Name confirmed"}
+                    {lang === "ko" ? "이름이 선택되었습니다" : lang === "vi" ? "Đã chốt tên" : "Name confirmed"}
                   </div>
                   <div style={{ fontSize: 12, color: "var(--text-dim)", marginTop: 2 }}>
                     {lang === "ko" ? "A/S 재설계는 더 이상 이용하실 수 없습니다." : "A/S redesign is no longer available."}
@@ -3595,7 +3616,7 @@ export default function ResultPage() {
                       transition: "all 0.2s ease",
                     }}
                   >
-                    {lang === "ko" ? "이 이름으로 결정하기" : "Confirm This Name"}
+                    {lang === "ko" ? "이 이름으로 결정하기" : lang === "vi" ? "Chốt tên này" : "Confirm This Name"}
                   </button>
                   {/* 다시 설계하기 (A/S) */}
                   <button
@@ -3643,7 +3664,7 @@ export default function ResultPage() {
               }}
             >
               <div style={{ fontSize: 18, fontWeight: 800, color: "var(--text-main)" }}>
-                {lang === "ko" ? "다시 설계해드릴게요" : "Let's Redesign"}
+                {lang === "ko" ? "다시 설계해드릴게요" : lang === "vi" ? "Thiết kế lại nhé" : "Let's Redesign"}
               </div>
               <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
                 <button
@@ -3675,7 +3696,7 @@ export default function ResultPage() {
                     color: "var(--gold-main)",
                   }}
                 >
-                  {lang === "ko" ? "이전 정보 유지하고 설계" : "Keep Brief & Redesign"}
+                  {lang === "ko" ? "이전 정보 유지하고 설계" : lang === "vi" ? "Giữ brief và thiết kế lại" : "Keep Brief & Redesign"}
                 </button>
                 <button
                   type="button"
@@ -3690,7 +3711,7 @@ export default function ResultPage() {
                     color: "var(--text-soft)",
                   }}
                 >
-                  {lang === "ko" ? "처음부터 다시 설계" : "Start Fresh"}
+                  {lang === "ko" ? "처음부터 다시 설계" : lang === "vi" ? "Thiết kế lại từ đầu" : "Start Fresh"}
                 </button>
                 <button
                   type="button"
@@ -3701,7 +3722,7 @@ export default function ResultPage() {
                     color: "var(--text-dim)",
                   }}
                 >
-                  {lang === "ko" ? "취소" : "Cancel"}
+                  {lang === "ko" ? "취소" : lang === "vi" ? "Huỷ" : "Cancel"}
                 </button>
               </div>
             </div>
@@ -3974,7 +3995,7 @@ export default function ResultPage() {
               /* ── 무료 사용자: 텍스트 공유 버튼 3개 ── */
               <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
                 <div className="wink-section-title" style={{ marginBottom: 4, fontSize: 15 }}>
-                  {lang === "ko" ? "이름 결과 받기" : "Receive Your Name Results"}
+                  {lang === "ko" ? "이름 결과 받기" : lang === "vi" ? "Nhận kết quả tên" : "Receive Your Name Results"}
                 </div>
                 <div className="wink-result-text" style={{ marginBottom: 8, opacity: 0.75 }}>
                   {lang === "ko"
@@ -3990,7 +4011,7 @@ export default function ResultPage() {
                   }}
                   style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 8 }}
                 >
-                  📧 {lang === "ko" ? "이메일로 받기" : "Receive by Email"}
+                  📧 {lang === "ko" ? "이메일로 받기" : lang === "vi" ? "Nhận qua email" : "Receive by Email"}
                 </button>
                 <button
                   type="button"
@@ -4004,7 +4025,7 @@ export default function ResultPage() {
                   }}
                   style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 8 }}
                 >
-                  💬 {lang === "ko" ? "문자로 받기" : "Receive by SMS"}
+                  💬 {lang === "ko" ? "문자로 받기" : lang === "vi" ? "Nhận qua SMS" : "Receive by SMS"}
                 </button>
               </div>
             ) : (
@@ -4068,7 +4089,7 @@ export default function ResultPage() {
             }}
           >
             <div style={{ fontSize: 22, fontWeight: 800, color: "var(--text-main)", lineHeight: 1.35 }}>
-              {lang === "ko" ? "어떠세요? 좀 아쉬운 마음이 드시나요?" : "Want more from your naming experience?"}
+              {lang === "ko" ? "어떠세요? 좀 아쉬운 마음이 드시나요?" : lang === "vi" ? "Bạn muốn nhiều hơn từ trải nghiệm đặt tên này?" : "Want more from your naming experience?"}
             </div>
             <div className="wink-result-text" style={{ fontSize: 15, lineHeight: 1.9, whiteSpace: "pre-line" }}>
               {lang === "ko"
@@ -4088,7 +4109,7 @@ export default function ResultPage() {
                 transition: "opacity 0.18s",
               }}
             >
-              {lang === "ko" ? "지금 바로 시작하기 →" : "Start Now →"}
+              {lang === "ko" ? "지금 바로 시작하기 →" : lang === "vi" ? "Bắt đầu ngay →" : "Start Now →"}
             </button>
           </section>
         )}
