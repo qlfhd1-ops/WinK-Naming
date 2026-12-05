@@ -96,7 +96,21 @@ export async function generateMetadata({
       siteName: "Wink Naming",
       title: meta.title,
       description: meta.description,
-      images: [{ url: "/og-image.png", width: 1200, height: 630, alt: meta.title }],
+      // 언어별 동적 OG 이미지(app/[lang]/opengraph-image.tsx) — 1200×630 PNG
+      images: [
+        {
+          url: `/${lang}/opengraph-image`,
+          width: 1200,
+          height: 630,
+          alt: meta.title,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: meta.title,
+      description: meta.description,
+      images: [`/${lang}/opengraph-image`],
     },
   };
 }

@@ -10,6 +10,12 @@ const nextConfig: NextConfig = {
   // ── 소스맵 비활성화 (코드 복제 방지) ──────────────────────────
   productionBrowserSourceMaps: false,
 
+  // ── OG 이미지용 폰트·로고를 서버 번들에 포함 ────────────────────
+  // app/og/og-fonts.ts 가 fs 로 읽는다. Vercel 서버리스 함수에는 자동 포함되지 않으므로 추적 대상에 넣는다.
+  outputFileTracingIncludes: {
+    "/**": ["./app/og/assets/**/*"],
+  },
+
   // ── 불필요한 헤더 제거 ──────────────────────────────────────
   poweredByHeader: false,
 
