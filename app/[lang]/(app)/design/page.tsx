@@ -2385,11 +2385,11 @@ export default function DesignPage() {
   const catUi = categoryMap[category];
 
   // ── 리드 캡처용 이메일 입력 공통 문구 ──────────────────
-  const emailLabel = lang === "ko" ? "이메일 (필수)" : lang === "ja" ? "メールアドレス（必須）" : lang === "zh" ? "电子邮箱（必填）" : "Email (Required)";
-  const emailDesc = lang === "ko" ? "결과를 저장하고 받아보시려면 이메일이 필요합니다." : lang === "ja" ? "結果を保存してお届けするためにメールアドレスが必要です。" : lang === "zh" ? "需要邮箱才能保存并接收结果。" : "We need your email to save and deliver your results.";
+  const emailLabel = lang === "ko" ? "이메일 (필수)" : lang === "vi" ? "Email (bắt buộc)" : lang === "ja" ? "メールアドレス（必須）" : lang === "zh" ? "电子邮箱（必填）" : "Email (Required)";
+  const emailDesc = lang === "ko" ? "결과를 저장하고 받아보시려면 이메일이 필요합니다." : lang === "vi" ? "Tụi mình cần email để lưu và gửi kết quả cho bạn." : lang === "ja" ? "結果を保存してお届けするためにメールアドレスが必要です。" : lang === "zh" ? "需要邮箱才能保存并接收结果。" : "We need your email to save and deliver your results.";
   const emailPlaceholder = "example@email.com";
-  const emailRequiredMsg = lang === "ko" ? "이메일을 입력해 주세요." : lang === "ja" ? "メールアドレスを入力してください。" : lang === "zh" ? "请输入电子邮箱。" : "Please enter your email.";
-  const emailInvalidMsg = lang === "ko" ? "올바른 이메일 주소를 입력해 주세요." : lang === "ja" ? "正しいメールアドレスを入力してください。" : lang === "zh" ? "请输入正确的电子邮箱地址。" : "Please enter a valid email address.";
+  const emailRequiredMsg = lang === "ko" ? "이메일을 입력해 주세요." : lang === "vi" ? "Vui lòng nhập email." : lang === "ja" ? "メールアドレスを入力してください。" : lang === "zh" ? "请输入电子邮箱。" : "Please enter your email.";
+  const emailInvalidMsg = lang === "ko" ? "올바른 이메일 주소를 입력해 주세요." : lang === "vi" ? "Vui lòng nhập địa chỉ email hợp lệ." : lang === "ja" ? "正しいメールアドレスを入力してください。" : lang === "zh" ? "请输入正确的电子邮箱地址。" : "Please enter a valid email address.";
   const isValidEmail = (v: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim());
 
   // ── KTF 전용 폼 상수 ──────────────────────────────────
@@ -2805,13 +2805,13 @@ export default function DesignPage() {
         {!consentDone && (
           <section className="wink-panel" style={{ marginBottom: 24 }}>
             <div className="wink-section-title" style={{ marginBottom: 12 }}>
-              {lang === "ko" ? "서비스 이용 동의" : lang === "ja" ? "利用規約への同意" : lang === "zh" ? "服务使用同意" : "Consent to Use Service"}
+              {lang === "ko" ? "서비스 이용 동의" : lang === "vi" ? "Đồng ý sử dụng dịch vụ" : lang === "ja" ? "利用規約への同意" : lang === "zh" ? "服务使用同意" : "Consent to Use Service"}
             </div>
             <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
               {[
-                { key: "privacy", label: lang === "ko" ? "개인정보처리방침 동의 (필수)" : lang === "ja" ? "プライバシーポリシーへの同意（必須）" : lang === "zh" ? "个人信息处理方针同意（必填）" : "Privacy Policy Agreement (Required)", href: `/${lang}/privacy`, required: true, checked: consentPrivacy, set: setConsentPrivacy },
-                { key: "terms", label: lang === "ko" ? "서비스 이용약관 동의 (필수)" : lang === "ja" ? "利用規約への同意（必須）" : lang === "zh" ? "服务条款同意（必填）" : "Terms of Service Agreement (Required)", href: `/${lang}/terms`, required: true, checked: consentTerms, set: setConsentTerms },
-                { key: "marketing", label: lang === "ko" ? "마케팅 정보 수신 동의 (선택)" : lang === "ja" ? "マーケティング情報の受信（任意）" : lang === "zh" ? "营销信息接收同意（可选）" : "Marketing Communications (Optional)", href: null, required: false, checked: consentMarketing, set: setConsentMarketing },
+                { key: "privacy", label: lang === "ko" ? "개인정보처리방침 동의 (필수)" : lang === "vi" ? "Đồng ý chính sách quyền riêng tư (bắt buộc)" : lang === "ja" ? "プライバシーポリシーへの同意（必須）" : lang === "zh" ? "个人信息处理方针同意（必填）" : "Privacy Policy Agreement (Required)", href: `/${lang}/privacy`, required: true, checked: consentPrivacy, set: setConsentPrivacy },
+                { key: "terms", label: lang === "ko" ? "서비스 이용약관 동의 (필수)" : lang === "vi" ? "Đồng ý điều khoản sử dụng (bắt buộc)" : lang === "ja" ? "利用規約への同意（必須）" : lang === "zh" ? "服务条款同意（必填）" : "Terms of Service Agreement (Required)", href: `/${lang}/terms`, required: true, checked: consentTerms, set: setConsentTerms },
+                { key: "marketing", label: lang === "ko" ? "마케팅 정보 수신 동의 (선택)" : lang === "vi" ? "Đồng ý nhận thông tin marketing (tuỳ chọn)" : lang === "ja" ? "マーケティング情報の受信（任意）" : lang === "zh" ? "营销信息接收同意（可选）" : "Marketing Communications (Optional)", href: null, required: false, checked: consentMarketing, set: setConsentMarketing },
               ].map(({ key, label, href, required, checked, set }) => (
                 <label key={key} style={{ display: "flex", alignItems: "flex-start", gap: 12, cursor: "pointer" }}>
                   <input
@@ -2874,7 +2874,7 @@ export default function DesignPage() {
                 transition: "all 0.2s ease",
               }}
             >
-              {lang === "ko" ? "동의하고 이름 설계 시작하기" : lang === "ja" ? "同意して名前設計を始める" : lang === "zh" ? "同意并开始命名设计" : "Agree and Start Naming Design"}
+              {lang === "ko" ? "동의하고 이름 설계 시작하기" : lang === "vi" ? "Đồng ý và bắt đầu thiết kế tên" : lang === "ja" ? "同意して名前設計を始める" : lang === "zh" ? "同意并开始命名设计" : "Agree and Start Naming Design"}
             </button>
             {error && <div style={{ color: "#e05c5c", fontSize: 13, marginTop: 10 }}>{error}</div>}
           </section>
