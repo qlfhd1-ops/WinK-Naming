@@ -1,5 +1,16 @@
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
+## 빌드 (중요)
+
+```bash
+npm run build   # = next build --webpack
+```
+
+Next 16 기본값인 **Turbopack 빌드는 `next/font/google`에서 실패**한다. Google Fonts가 내려주는 폰트 주소가
+`fonts.gstatic.com/l/font?kit=…` 형태로 바뀌면서 Turbopack 리졸버가
+`next/font/google queries have exactly one entry` 오류를 내기 때문이다(2026-12-05 Vercel 빌드 실패 원인).
+그래서 빌드 스크립트를 webpack으로 고정했다. Turbopack 쪽이 고쳐지면 `--webpack`만 빼면 된다.
+
 ## Getting Started
 
 First, run the development server:
