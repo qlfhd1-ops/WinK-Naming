@@ -20,6 +20,7 @@ const COPY: Record<string, { title: string; play: string; slow: string; unsuppor
   fr: { title: "Écouter la prononciation", play: "🔊 Réécouter", slow: "🐢 Lentement", unsupported: "Ce navigateur ne peut pas lire la voix. Ouvrez cette page dans Chrome ou Safari.", site: "Découvrir Wink Naming" },
   ar: { title: "الاستماع إلى النطق", play: "🔊 استمع مرة أخرى", slow: "🐢 ببطء", unsupported: "هذا المتصفح لا يدعم تشغيل الصوت. افتح الصفحة في Chrome أو Safari.", site: "استكشف Wink Naming" },
   hi: { title: "उच्चारण सुनें", play: "🔊 फिर से सुनें", slow: "🐢 धीरे सुनें", unsupported: "यह ब्राउज़र आवाज़ चलाने में सक्षम नहीं है। कृपया Chrome या Safari में खोलें।", site: "Wink Naming देखें" },
+  vi: { title: "Nghe cách phát âm", play: "🔊 Nghe lại", slow: "🐢 Nghe chậm", unsupported: "Trình duyệt này không hỗ trợ phát âm thanh. Vui lòng mở trang bằng Chrome hoặc Safari.", site: "Xem Wink Naming" },
 };
 
 function ListenInner() {

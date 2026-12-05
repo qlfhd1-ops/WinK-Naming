@@ -15,7 +15,7 @@ type BriefPayload = {
   needsStampPackage: boolean;
   needsDoorplatePackage: boolean;
   needsGiftCardPackage: boolean;
-  lang: "ko" | "en" | "ja" | "zh" | "es";
+  lang: "ko" | "en" | "ja" | "zh" | "es" | "ru" | "fr" | "ar" | "hi" | "vi";
   guestEmail?: string;
 };
 

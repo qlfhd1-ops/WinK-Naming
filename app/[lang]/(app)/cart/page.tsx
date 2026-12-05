@@ -192,6 +192,24 @@ const COPY: Record<AppLang, CartCopy> = {
     category: "श्रेणी",
     meaning: "नाम का अर्थ",
   },
+  vi: {
+    chip: "Wink Cart",
+    title: "Giỏ hàng",
+    sub: "Kiểm tra gói bạn đã chọn và chuyển sang bước đặt hàng.",
+    empty: "Giỏ hàng của bạn đang trống.",
+    goNaming: "Đi đến thiết kế tên",
+    description: "Mô tả",
+    quantity: "Số lượng",
+    total: "Tổng cộng",
+    remove: "Xoá",
+    clear: "Làm trống",
+    checkout: "Đến tóm tắt đặt hàng",
+    itemType: "Loại sản phẩm",
+    briefId: "Mã brief",
+    selectedName: "Tên đã chọn",
+    category: "Đối tượng thiết kế",
+    meaning: "Ý nghĩa tên",
+  },
 };
 
 function formatCurrency(value: number, lang: AppLang) {

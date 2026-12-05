@@ -124,6 +124,19 @@ const COPY = {
     guide1: "नाम डिज़ाइन करने के लिए ईमेल लॉगिन ज़रूरी है, ताकि हम नेम कार्ड ईमेल कर सकें और आपके नाम सुरक्षित रख सकें।",
     guide2: "लॉगिन करने से ऑर्डर और सहेजे गए इतिहास जुड़ते हैं।",
   },
+  vi: {
+    chip: "Wink Login",
+    title: "Đăng nhập",
+    subtitle: "Tụi mình sẽ gửi cho bạn liên kết đăng nhập an toàn qua email. Không cần mật khẩu.",
+    emailLabel: "Email",
+    emailPlaceholder: "name@email.com",
+    submit: "Gửi liên kết đăng nhập",
+    sending: "Đang gửi...",
+    success: "Đã gửi liên kết đăng nhập. Hãy kiểm tra email của bạn.",
+    errorDefault: "Không gửi được liên kết đăng nhập.",
+    guide1: "Cần đăng nhập bằng email để thiết kế tên, giúp tụi mình gửi thẻ tên qua email và lưu tên của bạn an toàn.",
+    guide2: "Đăng nhập để gắn với đơn hàng và lịch sử đã lưu.",
+  },
 } as const;
 
 // 재전송 쿨다운/안내 문구 — {n}은 남은 초로 치환된다.
@@ -244,6 +257,19 @@ const COPY_EXTRA = {
     verify: "कोड से साइन इन करें",
     verifying: "जाँच रहे हैं...",
     codeInvalid: "कोड गलत है या समाप्त हो गया है। सबसे नई ईमेल का कोड दर्ज करें।",
+  },
+  vi: {
+    resendIn: "Gửi lại sau {n} giây",
+    rateLimited: "Bạn đã yêu cầu quá nhiều lần. Vui lòng thử lại sau {n} giây.",
+    invalidEmail: "Vui lòng nhập địa chỉ email hợp lệ.",
+    hint: "Chỉ liên kết trong email mới nhất là có hiệu lực. Nếu không thấy, hãy kiểm tra hộp thư rác.",
+    whyEmail: "Tụi mình chỉ dùng email để gửi liên kết hoặc mã đăng nhập và lưu những tên bạn đã tạo.",
+    codeLabel: "Đăng nhập bằng mã xác nhận",
+    codeHelp: "Liên kết không mở được? (Instagram, KakaoTalk và các trình duyệt trong ứng dụng) Hãy nhập mã trong email.",
+    codePlaceholder: "Mã 6 chữ số",
+    verify: "Đăng nhập bằng mã",
+    verifying: "Đang kiểm tra...",
+    codeInvalid: "Mã xác nhận không đúng hoặc đã hết hạn. Vui lòng nhập mã trong email mới nhất.",
   },
 } as const;
 

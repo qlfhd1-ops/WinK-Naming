@@ -1,4 +1,4 @@
-export type AppLang = "ko" | "en" | "ja" | "zh" | "es" | "ru" | "fr" | "ar" | "hi";
+export type AppLang = "ko" | "en" | "ja" | "zh" | "es" | "ru" | "fr" | "ar" | "hi" | "vi";
 
 export const LANG_CONFIG: Record<
   AppLang,
@@ -63,6 +63,12 @@ export const LANG_CONFIG: Record<
     native: "हिन्दी",
     dir: "ltr",
   },
+  vi: {
+    label: "Tiếng Việt",
+    sub: "Vietnamese",
+    native: "Tiếng Việt",
+    dir: "ltr",
+  },
 };
 
 export const LANG_LIST = Object.entries(LANG_CONFIG).map(([code, value]) => ({
@@ -71,5 +77,5 @@ export const LANG_LIST = Object.entries(LANG_CONFIG).map(([code, value]) => ({
 }));
 
 export function isSupportedLang(value: string): value is AppLang {
-  return ["ko", "en", "ja", "zh", "es", "ru", "fr", "ar", "hi"].includes(value);
+  return ["ko", "en", "ja", "zh", "es", "ru", "fr", "ar", "hi", "vi"].includes(value);
 }

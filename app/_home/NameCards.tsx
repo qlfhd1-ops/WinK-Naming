@@ -293,7 +293,7 @@ export function BigNameCard({ card, accent, bg, lang, bgImage }: { card: AnyCard
     // 이름 2번 → 뜻 현지 언어
     const meaningLang: Record<Lang, string> = {
       ko:"ko-KR", en:"en-US", ja:"ja-JP", zh:"zh-CN",
-      es:"es-ES", fr:"fr-FR", ru:"ru-RU", ar:"ar-SA", hi:"hi-IN",
+      es:"es-ES", fr:"fr-FR", ru:"ru-RU", ar:"ar-SA", hi:"hi-IN", vi:"vi-VN",
     };
     speak(name, nameSpeakLang, () =>
       speak(name, nameSpeakLang, () =>

@@ -28,7 +28,7 @@ type RequestBody = {
   sessionToken?: string | null;
 };
 
-const SUPPORTED_LANGS = new Set(["ko", "en", "ja", "zh", "es"]);
+const SUPPORTED_LANGS = new Set(["ko", "en", "ja", "zh", "es", "vi"]);
 
 function getAdminClient() {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;

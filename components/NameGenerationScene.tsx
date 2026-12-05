@@ -63,6 +63,11 @@ const DEFAULT_FALLBACK: Record<string, string[]> = {
     "बल्कि आपके बताए अर्थ और भाव तथा उपनाम की लय पर",
     "रोशनी की तरह जुड़कर, एक-एक अक्षर में स्पष्ट हो रहा है।",
   ],
+  vi: [
+    "Cái tên không được chọn từ một danh sách có sẵn,",
+    "mà từ ý nghĩa và cảm xúc bạn kể, cùng nhịp điệu của họ,",
+    "đang dần hiện rõ theo từng chữ như một tia sáng.",
+  ],
 };
 
 // #1B2A5E navy, #C9A84C gold

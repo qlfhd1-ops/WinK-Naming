@@ -194,6 +194,19 @@ const COPIES: Record<string, Copy> = {
     attachHint: "संलग्न कार्ड इमेज आप सेव या शेयर कर सकते हैं।",
     family: "उपनाम", purpose: "उद्देश्य",
   },
+  vi: {
+    subject: (n) => `🎁 "${n}" — Tên Hàn Quốc của bạn đã đến rồi`, brand: BRAND,
+    heroKicker: "MỘT MÓN QUÀ DÀNH CHO BẠN", heroTitle: "Tên Hàn Quốc của bạn\nđã đến rồi",
+    certKicker: "CHỨNG NHẬN TÊN HÀN QUỐC", certLine: "Cái tên được Wink Naming thiết kế cẩn thận, chỉ dành riêng cho bạn", issued: "Ngày phát hành",
+    openGift: "🎁 Mở món quà của bạn", openGiftSub: "Cái tên của bạn mở ra cùng âm thanh",
+    listen: "🔊 Nghe cách phát âm", listenSub: "Mở trang web và phát cách phát âm tiếng Hàn",
+    detailTitle: "Câu chuyện về tên của bạn", hanja: "Hanja", meaning: "Ý nghĩa", story: "Câu chuyện thiết kế", elements: "Ngũ hành", strokes: "Số nét", global: "Chữ viết quốc tế",
+    social: "Qua cái tên bạn chọn,\nbạn đã giúp trao một món quà cho một đứa trẻ không có tên.\nWink Naming giúp những đứa trẻ bị bỏ rơi mỉm cười trở lại. 🤍",
+    more: "Bạn muốn xem thêm những tên khác hoặc kiểu thiệp khác?", moreBtn: "Tiếp tục trên Wink Naming",
+    spam: "Email này chỉ được gửi một lần khi bạn yêu cầu thẻ tên. Nếu sau đó không tìm thấy, hãy kiểm tra hộp thư rác.",
+    attachHint: "Ảnh thẻ tên đính kèm là của bạn, hãy lưu lại hoặc chia sẻ.",
+    family: "Họ", purpose: "Mục đích",
+  },
 };
 
 const NAVY = "#1B2A5E";

@@ -92,7 +92,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         <script
           id="auth-hash-redirect"
           dangerouslySetInnerHTML={{
-            __html: `(function(){try{var h=location.hash;if(h&&h.indexOf('access_token=')>-1&&h.indexOf('refresh_token=')>-1&&location.pathname.indexOf('/auth/callback')!==0){var m=location.pathname.match(/^\\/(ko|en|ja|zh|es|ru|fr|ar|hi)(\\/|$)/);var l=m?m[1]:'';location.replace('/auth/callback?next='+encodeURIComponent(location.pathname+location.search)+(l?'&lang='+l:'')+h);}}catch(e){}})();`,
+            __html: `(function(){try{var h=location.hash;if(h&&h.indexOf('access_token=')>-1&&h.indexOf('refresh_token=')>-1&&location.pathname.indexOf('/auth/callback')!==0){var m=location.pathname.match(/^\\/(ko|en|ja|zh|es|ru|fr|ar|hi|vi)(\\/|$)/);var l=m?m[1]:'';location.replace('/auth/callback?next='+encodeURIComponent(location.pathname+location.search)+(l?'&lang='+l:'')+h);}}catch(e){}})();`,
           }}
         />
       </head>

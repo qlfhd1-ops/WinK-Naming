@@ -160,6 +160,7 @@ const LANG_NAME: Record<string, string> = {
   pt: "Português",
   ar: "العربية",
   hi: "हिन्दी",
+  vi: "Tiếng Việt",
 };
 
 function buildLanguageRule(lang: string): string {
@@ -179,7 +180,14 @@ function buildLanguageRule(lang: string): string {
 - [한글 금지] 위 설명 필드에는 한글 음절을 쓰지 마세요. 이름(name)·한자(hanja) 자체를 인용할 때만 한글을 씁니다. "획", "상생", "상극", "음양", "오행", "발음오행", "가을하늘", "준걸" 같은 한국어 단어를 그대로 넣지 말고 ${name} 단어로 바꾸세요. (자음 기호 ㄱ·ㅁ·ㅈ 같은 표음 기호는 그대로 써도 됩니다.)
 - 위 필드별 예시는 English 기준입니다. ${name}에서는 같은 구조·같은 정보를 ${name}로 쓰세요.
 - 출력 형식 안내에 적힌 한국어 예시("예: 旻=가을하늘 민 — 넓고 높은 가을 하늘" 같은 문구)는 형식 참고일 뿐입니다. 그 문구를 그대로 옮기지 말고 같은 정보를 ${name}로 새로 쓰세요.
-- ${name} 원어민이 자연스럽게 읽는 문장으로 쓰고, 한국어 어순을 그대로 옮긴 어색한 문장은 피하세요.`;
+- ${name} 원어민이 자연스럽게 읽는 문장으로 쓰고, 한국어 어순을 그대로 옮긴 어색한 문장은 피하세요.${lang === "vi" ? `
+
+[Quy tắc riêng cho tiếng Việt]
+- Viết bằng tiếng Việt có đầy đủ dấu, câu tự nhiên như người Việt viết, không dịch máy từ tiếng Hàn.
+- Trong pronunciation, phonetic_harmony và caution, hãy giải thích cách người Việt đọc tên Hàn Quốc theo âm tiết Latinh và những dấu thanh cần lưu ý (ví dụ: Do-yun đọc như "Đô-yun").
+- Nếu tên có nguy cơ bị trêu ở Việt Nam hoặc gợi liên tưởng không hay trong tiếng Việt (đồng âm, từ ngữ thô, liên tưởng buồn), hãy nói rõ trong teasing_risk và caution; nếu không có thì ghi là không có.
+- Trong hanja_meaning và five_elements, dùng từ ngữ phổ thông mà người Việt hiểu được (Âm dương, Ngũ hành, Hành Mộc/Hỏa/Thổ/Kim/Thủy), kèm thuật ngữ Hán trong ngoặc khi cần.
+- Giữ nguyên cách viết tên (name), chữ Hán (hanja) và phiên âm Latinh (english) theo chuẩn Hàn Quốc; chỉ các câu giải thích mới viết bằng tiếng Việt.` : ""}`;
 }
 
 export async function POST(req: Request) {

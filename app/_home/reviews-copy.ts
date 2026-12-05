@@ -32,6 +32,7 @@ export const REVIEWS_UI_BY_LANG: Record<Lang, {
   fr: { bestBadge: "Meilleurs avis", teamReply: "Réponse de l'équipe", loadMore: "Charger plus", emptyTitle: "Soyez le premier à partager votre histoire !", emptyDesc: "Pas encore d'avis. Créez votre prénom et soyez le premier à raconter votre histoire.", emptyCta: "Commencer", guestFallback: "Invité" },
   ar: { bestBadge: "أفضل التقييمات", teamReply: "رد الفريق", loadMore: "عرض المزيد", emptyTitle: "كن أول من يشارك قصته!", emptyDesc: "لا توجد تقييمات حتى الآن. أنشئ اسمك وكن أول من يروي قصته.", emptyCta: "ابدأ الآن", guestFallback: "ضيف" },
   hi: { bestBadge: "सर्वश्रेष्ठ समीक्षाएं", teamReply: "टीम का जवाब", loadMore: "और देखें", emptyTitle: "सबसे पहले अपनी कहानी साझा करें!", emptyDesc: "अभी तक कोई समीक्षा नहीं है। अपना नाम बनाएं और सबसे पहले अपनी कहानी बताएं।", emptyCta: "शुरू करें", guestFallback: "अतिथि" },
+  vi: { bestBadge: "Đánh giá nổi bật", teamReply: "Phản hồi của đội ngũ", loadMore: "Xem thêm", emptyTitle: "Hãy là người đầu tiên chia sẻ câu chuyện!", emptyDesc: "Chưa có đánh giá nào. Hãy tạo tên của bạn và là người đầu tiên kể câu chuyện.", emptyCta: "Bắt đầu tạo tên", guestFallback: "Khách" },
 };
 
 export const REVIEWS_GENERAL_PAGE_SIZE = 6;

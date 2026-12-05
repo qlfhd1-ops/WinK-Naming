@@ -20,7 +20,7 @@ export type BriefPayload = {
   needsDoorplatePackage: boolean;
   needsGiftCardPackage: boolean;
   needsLogoPackage?: boolean;
-  lang: "ko" | "en" | "ja" | "zh" | "es" | "ru" | "fr" | "ar" | "hi";
+  lang: "ko" | "en" | "ja" | "zh" | "es" | "ru" | "fr" | "ar" | "hi" | "vi";
   guestEmail?: string; // 리드 캡처용 연락처 (폼에서는 필수 입력)
 };
 

@@ -269,6 +269,36 @@ export const HOME_COPY = {
     },
     reviewsTitle: "दुनिया भर के ग्राहकों की कहानियां",
   },
+  vi: {
+    headline1: "Thiết kế", headline2: "tên Hàn Quốc của bạn",
+    hanja: "名設計",
+    subline: "Không chỉ tạo tên — thiết kế tên thật sự với ngữ âm, hanja và ngũ hành",
+    ctaMain: "Bắt đầu thiết kế →",
+    free: "Tên đầu tiên miễn phí", time: "khoảng 2 phút", later: "Sau đó:",
+    emailStart: "Bắt đầu ngay, không cần đăng nhập · Thiết kế đầu tiên miễn phí",
+    trust1: "Saju · Ngữ âm", trust2: "Đa ngôn ngữ", trust3: "Cân bằng ngũ hành",
+    badge: "Thiết kế tên cao cấp Hàn Quốc",
+    infoTitle: "Xu hướng tên & thông tin tham khảo", infoHanja: "名資料",
+    cats: {
+      "korean-name": { label: "Tên Hàn Quốc của tôi", sub: "Dành cho người nước ngoài" },
+      "child":        { label: "Tên em bé",          sub: "Sơ sinh · Đổi tên" },
+      "self":         { label: "Đổi tên · Cho bản thân", sub: "Đổi tên cá nhân" },
+      "stage":        { label: "Nghệ danh · Tên hoạt động", sub: "Tên cho nhà sáng tạo" },
+      "pet":          { label: "Tên thú cưng",       sub: "Chó · Mèo" },
+      "foreign":      { label: "Tên quốc tế",       sub: "Tên Hàn → Quốc tế" },
+      "goods":        { label: "Con dấu · Quà tặng", sub: "Con dấu · Bảng tên" },
+    },
+    ctaLabels: {
+      "korean-name": "Tạo tên Hàn Quốc của tôi",
+      "child":        "Bắt đầu thiết kế tên",
+      "self":         "Thiết kế tên mới của tôi",
+      "stage":        "Thiết kế nghệ danh",
+      "pet":          "Đặt tên cho thú cưng",
+      "foreign":      "Bắt đầu thiết kế tên",
+      "goods":        "Đặt con dấu · quà tặng",
+    },
+    reviewsTitle: "Câu chuyện của khách hàng khắp thế giới",
+  },
 } as const;
 
 export type HomeCopy = typeof HOME_COPY["ko"];

@@ -464,6 +464,44 @@ export const CARD_TRANS_BY_LANG: Record<Lang, CardTransByCat> = {
       { tagline: "परंपरागत मुहर लिपि में नाम उकेरें", desc: "आपका डिज़ाइन किया नाम पारंपरिक कोरियाई मुहर सुलेख में उकेरा गया।" },
     ],
   },
+  vi: {
+    "korean-name": [
+      { meaning: "Một tâm hồn rộng mở và tự do như bầu trời", story: "Âm điệu dịu dàng, tươi sáng của Emma dẫn đến '하늘 (bầu trời)'. Một cái tên cầu mong cuộc đời rộng mở, tự do như bầu trời mùa hạ." },
+      { meaning: "Bước trên con đường đúng đắn và thịnh vượng", story: "Từ ý nghĩa 'theo ý Chúa' của Michael, tụi mình thiết kế '도윤 (Đạo Nhuận)' — thịnh vượng trên con đường chính đáng." },
+      { meaning: "Đẹp như đóa sen cát tường", story: "Sự thuần khiết của 雪 (Yuki·tuyết) được nâng lên thành '서연 (Thụy Liên)' — đóa sen cát tường. Một cái tên đượm cảm xúc Hàn Quốc." },
+      { meaning: "Cái tên mang hoài bão xuất sắc", story: "Từ âm điệu rõ ràng và mạnh mẽ của Jake, tụi mình thiết kế '수지 (Tú Chí)' — chí hướng xuất sắc. Một tên Hàn Quốc trọn vẹn kể cả khi không có họ." },
+      { meaning: "Một sự hiện diện hiền lành và rạng rỡ", story: "Âm điệu thanh lịch, ấm áp của Anna trở thành '선희 (Thiện Hy)' — hiền lành và rạng rỡ. Bạn cũng có thể kế thừa họ của thầy cô hoặc gia đình." },
+    ],
+    "child": [
+      { meaning: "Nở rộ trong ánh sáng cát tường", story: "Họ Kim (金) kết hợp với 瑞 (cát tường) · 姸 (xinh đẹp). Ngũ hành thủy và kim cân bằng, ngữ âm trôi chảy." },
+      { meaning: "Khôi ngô như biển rộng và sâu", story: "Họ Park (朴) cùng 俊 (khôi ngô) · 浩 (nước mênh mông). Mang khí chất nam tính với âm tiết cân bằng tự nhiên." },
+      { meaning: "Cao và tự do như bầu trời rộng lớn", story: "'하늘 (bầu trời)' — tên thuần Hàn. Họ Lee cùng hai âm tiết trong trẻo. Tươi sáng, dễ nhớ ở bất cứ đâu." },
+    ],
+    "self": [
+      { meaning: "Một khởi đầu mới ấm áp và an yên", story: "Ví dụ cho người muốn đổi tên. Giữ nguyên họ cũ, tụi mình thiết kế '다온 (Trà Ôn)' — ấm áp và an yên — với ấn tượng mới." },
+      { meaning: "Một bản thân mới neo trong bình yên", story: "Thiết kế '유안 (Hữu An)' cho người mong bình an, ổn định ở bước ngoặt cuộc đời, đồng thời cân nhắc hài hòa ngữ âm với họ Jeong (鄭)." },
+    ],
+    "stage": [
+      { meaning: "Một hiện diện tự do, tinh tế như dòng nước", story: "Tổ hợp âm tiết dễ gọi, phát âm tự nhiên cả ở quốc tế. Thiết kế thuận lợi cho mạng xã hội và tìm kiếm như một nghệ danh riêng." },
+      { meaning: "Một cái tên dễ chịu và quyến rũ như thiên đường", story: "Nghệ danh dành cho nhà sáng tạo, hòa tự nhiên với cách phát âm tiếng Anh. Dễ nhớ mà vẫn đậm cá tính." },
+    ],
+    "pet": [
+      { meaning: "Quý giá và đáng yêu như viên ngọc sáng", story: "Hoàn hảo cho bé Maltese có bộ lông trắng sáng như ngọc. Ngắn, dễ gọi, vừa thanh lịch vừa đáng yêu." },
+      { meaning: "Một cục bông trắng mềm mại và tinh khôi", story: "Dịu dàng như đậu hũ trắng. Tên lấy từ món ăn biểu tượng của Hàn Quốc — thân thiện và ấm áp như chính bé." },
+      { meaning: "Trong veo và lấp lánh như sương sớm", story: "Hoàn hảo cho bé có đôi mắt lấp lánh như giọt sương. '이슬이' nghe tự nhiên như biệt danh, tràn đầy yêu thương." },
+    ],
+    "foreign": [
+      { meaning: "Một cái tên trang trọng trên sân khấu quốc tế", story: "Tinh thần tiếng Anh của '민 (Dân)' trong Lee Minjun trở thành 'James' — một cái tên cổ điển, đáng tin. Một chuyển đổi tự nhiên." },
+      { meaning: "Cảm quan Pháp thanh lịch và tinh tế", story: "Âm điệu dịu dàng và vẻ duyên dáng của Soyeon khớp hoàn hảo với tên tiếng Pháp 'Céline'." },
+      { meaning: "Cái tên mang hai bản sắc Hàn - Trung", story: "Cách đọc tiếng Trung 'Hàojùn' được lấy trực tiếp từ hanja của 서준 (徐俊). Tự nhiên cả ở Hàn Quốc lẫn Trung Quốc." },
+    ],
+    "goods": [
+      { tagline: "Khắc cái tên đã thiết kế lên mũ", desc: "Mũ bucket cao cấp có tên bạn thêu cùng hoa văn dancheong truyền thống. Vẻ đẹp Hàn Quốc trong đời sống thường ngày." },
+      { tagline: "Đưa ý nghĩa tên bạn vào đồ vật hằng ngày", desc: "Khắc laser với dải hoa văn sứ trắng xanh. Cấu trúc chân không hai lớp giữ nóng và lạnh." },
+      { tagline: "Mỗi ngày gặp lại ý nghĩa tên mình", desc: "Nam châm tủ lạnh in tên và hanja trên hoa văn mây truyền thống Hàn Quốc. Được ưa chuộng làm quà tặng, kỷ niệm." },
+      { tagline: "Khắc tên bạn bằng lối triện thư truyền thống", desc: "Tên đã thiết kế được khắc bằng thư pháp triện cổ Hàn Quốc. Từ đóng dấu hằng ngày đến con dấu tác phẩm nghệ thuật." },
+    ],
+  },
 };
 
 export function getCards(lang: Lang, catId: CatId): AnyCard[] {

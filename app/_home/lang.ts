@@ -1,17 +1,17 @@
 export const LANG_KEY = "wink.naming.preferred-lang";
 
-export const LANGS = ["ko","en","ja","zh","es","ru","fr","ar","hi"] as const;
+export const LANGS = ["ko","en","ja","zh","es","ru","fr","ar","hi","vi"] as const;
 
 export type Lang = typeof LANGS[number];
 
 export const LANG_LABELS: Record<Lang, string> = {
   ko:"한국어", en:"English", ja:"日本語", zh:"中文",
-  es:"Español", fr:"Français", ru:"Русский", ar:"العربية", hi:"हिन्दी",
+  es:"Español", fr:"Français", ru:"Русский", ar:"العربية", hi:"हिन्दी", vi:"Tiếng Việt",
 };
 
 export const LANG_FLAGS: Record<Lang, string> = {
   ko:"🇰🇷", en:"🇺🇸", ja:"🇯🇵", zh:"🇨🇳",
-  es:"🇪🇸", fr:"🇫🇷", ru:"🇷🇺", ar:"🇸🇦", hi:"🇮🇳",
+  es:"🇪🇸", fr:"🇫🇷", ru:"🇷🇺", ar:"🇸🇦", hi:"🇮🇳", vi:"🇻🇳",
 };
 
 export const THEME = {

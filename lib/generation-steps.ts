@@ -83,4 +83,13 @@ export const GENERATION_STEPS: Record<AppLang, GenerationStep[]> = {
     { n: "STEP 5 · 人名", label: "आधिकारिक हानजा सत्यापन", sub: "सर्वोच्च न्यायालय द्वारा अनुमोदित सूची की जांच" },
     { n: "STEP 6 · 發音", label: "वैश्विक उच्चारण की जांच", sub: "आपकी मातृभाषा में अर्थ की अंतिम समीक्षा" },
   ],
+  vi: [
+    { n: "STEP 1 · 音靈", label: "Đang phân tích ngũ hành âm thanh", sub: "Kiểm tra ngũ hành của các phụ âm đầu" },
+    { n: "STEP 2 · 字源", label: "Đang phân tích ngũ hành tự nguồn", sub: "Khớp bộ thủ hanja với thuộc tính ngũ hành" },
+    { n: "STEP 3 · 數理", label: "Đang tính số lý tên", sub: "Tính bốn cách từ số nét chữ" },
+    { n: "STEP 4 · 四柱", label: "Đang bổ trợ saju", sub: "Bù đắp ngũ hành còn thiếu bằng tên" },
+    { n: "STEP 5 · 人名", label: "Đang xác minh hanja dùng cho tên", sub: "Kiểm tra danh sách Tòa án Tối cao công nhận và chữ cấm dùng" },
+    { n: "STEP 6 · 發音", label: "Đang kiểm tra phát âm toàn cầu", sub: "Xác nhận lần cuối cách phát âm và ý nghĩa bằng tiếng mẹ đẻ" },
+  ],
+
 };

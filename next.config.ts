@@ -2,7 +2,9 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   turbopack: {
-    root: "/Users/studio/yoonseul-naming",
+    // 프로젝트 루트를 실행 위치 기준으로 잡는다(맥 로컬 경로 하드코딩 제거).
+    // 맥에서는 /Users/studio/yoonseul-naming, Vercel·CI에서는 배포 작업 디렉터리가 그대로 쓰인다.
+    root: process.cwd(),
   },
 
   // ── 소스맵 비활성화 (코드 복제 방지) ──────────────────────────

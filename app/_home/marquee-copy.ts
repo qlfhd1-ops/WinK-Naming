@@ -14,6 +14,7 @@ export const MARQUEE_LABELS: Record<Lang, { boy: string; girl: string; source: s
   ru: { boy: "Топ-10 имён мальчиков", girl: "Топ-10 имён девочек", source: "(Источник: Электронная система регистрации семей Верховного суда)" },
   ar: { boy: "أفضل 10 أسماء للأولاد", girl: "أفضل 10 أسماء للبنات", source: "(المصدر: نظام التسجيل الأسري الإلكتروني للمحكمة العليا)" },
   hi: { boy: "टॉप 10 लड़कों के नाम", girl: "टॉप 10 लड़कियों के नाम", source: "(स्रोत: सर्वोच्च न्यायालय इलेक्ट्रॉनिक पारिवारिक पंजीकरण प्रणाली)" },
+  vi: { boy: "Top 10 tên bé trai phổ biến", girl: "Top 10 tên bé gái phổ biến", source: "(Nguồn: Hệ thống đăng ký hộ tịch điện tử của Tòa án Tối cao)" },
 };
 
 export const MARQUEE_BY_LANG: Record<Lang, { text: string; color: string }[]> = Object.fromEntries(

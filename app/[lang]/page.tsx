@@ -51,12 +51,17 @@ const META: Record<Lang, { title: string; description: string }> = {
     description:
       "ध्वन्यात्मकता, हांजा और पांच तत्वों के साथ कोरियाई नाम: विदेशियों, बच्चों, नाम परिवर्तन, स्टेज नाम और पालतू जानवरों के लिए। पहला नाम मुफ़्त।",
   },
+  vi: {
+    title: "Wink Naming — Thiết kế tên Hàn Quốc của bạn",
+    description:
+      "Tên Hàn Quốc được thiết kế theo ngữ âm, hanja và ngũ hành: cho người nước ngoài, em bé, đổi tên, nghệ danh và thú cưng. Tên đầu tiên miễn phí.",
+  },
 };
 
 // Open Graph 로케일 표기(언어_지역)
 const OG_LOCALE: Record<Lang, string> = {
   ko: "ko_KR", en: "en_US", ja: "ja_JP", zh: "zh_CN", es: "es_ES",
-  ru: "ru_RU", fr: "fr_FR", ar: "ar_AR", hi: "hi_IN",
+  ru: "ru_RU", fr: "fr_FR", ar: "ar_AR", hi: "hi_IN", vi: "vi_VN",
 };
 
 export function generateStaticParams() {

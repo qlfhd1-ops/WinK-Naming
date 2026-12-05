@@ -167,6 +167,24 @@ const COPY = {
     cancelBtn: "रद्द करें",
     requiredError: "इस सेवा का उपयोग करने के लिए आपकी सहमति आवश्यक है।",
   },
+  vi: {
+    title: "Đồng ý về quyền riêng tư và dữ liệu",
+    betaBadge: "Dịch vụ beta",
+    trust: `${BRAND} chỉ dùng thông tin của bạn để thiết kế tên — không dùng cho mục đích nào khác.`,
+    intro: "Để cung cấp dịch vụ thiết kế tên, tụi mình thu thập và sử dụng dữ liệu cá nhân của bạn như dưới đây.",
+    items: [
+      { label: "Dữ liệu thu thập", value: "Thông tin brief: mục đích đặt tên, giới tính, họ, phong cách mong muốn, từ khóa và ngôn ngữ" },
+      { label: "Mục đích", value: "Chỉ dùng để tạo gợi ý tên và cung cấp dịch vụ hậu mãi" },
+      { label: "Thời gian lưu trữ", value: "Tự động xoá sau 90 ngày kể từ khi tạo (xoá ngay khi xoá tài khoản)" },
+      { label: "Bên thứ ba", value: "Không — dữ liệu của bạn không được bán hoặc chia sẻ cho bên thứ ba" },
+    ],
+    rights: "Bạn có thể yêu cầu truy cập, chỉnh sửa hoặc xoá dữ liệu của mình bất cứ lúc nào.",
+    required: "[Bắt buộc] Tôi đồng ý việc thu thập và sử dụng dữ liệu cá nhân của mình",
+    privacyLink: "Xem chính sách quyền riêng tư đầy đủ",
+    agreeBtn: "Đồng ý và tiếp tục",
+    cancelBtn: "Huỷ",
+    requiredError: "Cần có sự đồng ý của bạn để sử dụng dịch vụ này.",
+  },
 } as const;
 
 type UiLang = keyof typeof COPY;

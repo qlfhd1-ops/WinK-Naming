@@ -166,6 +166,15 @@ export const CAT_DESC_BY_LANG = {
     "foreign":      { desc: "ध्वनि और अर्थ दोनों को संजोते हुए,\nहम सीमाओं को पार करने वाले नाम बनाते हैं।\nवैश्विक मंच के लिए डिज़ाइन।", points: ["प्राकृतिक ध्वन्यात्मक रूपांतरण", "अर्थ और माहौल से नया नाम", "अंग्रेजी · चीनी · फ्रेंच और अधिक", "अंतर्राष्ट्रीय मंच के लिए तैयार नाम"] },
     "goods":        { desc: "अपने डिज़ाइन किए नाम को जीवंत करें।\nलकड़ी, आबनूस और सींग की मुहरें,\nनाम उकेरी नेमप्लेट और उपहार सेट।", points: ["लकड़ी · आबनूस · नीलम मुहरें", "नाम उकेरी नेमप्लेट", "नेम कार्ड और उपहार पैकेज", "नाम डिज़ाइन से जुड़ी"] },
   },
+  vi: {
+    "korean-name": { desc: "Dành cho những ai yêu Hàn Quốc,\ntụi mình thiết kế riêng tên Hàn Quốc cho bạn.\nNgữ âm · Ý nghĩa · Cảm nhận — tất cả đều được cân nhắc.", points: ["Chuyển đổi ngữ âm dựa trên quốc tịch và tên gốc", "Thiết kế chứa cả ý nghĩa lẫn cảm xúc", "Cung cấp cả hanja và hangul", "Phản ánh tên gốc tiếng Anh · Nhật · Trung"] },
+    "child":        { desc: "Tụi mình thiết kế một cái tên duy nhất\ncho đứa con yêu quý của bạn.\nHài hòa họ, ngũ hành hanja, bộ lọc trêu ghẹo.", points: ["Hài hòa ngữ âm giữa họ và tên", "Phân tích ngũ hành · số nét hanja", "Bộ lọc tên trêu ghẹo · tên dễ nhầm", "Thiết kế cách phát âm đa ngôn ngữ"] },
+    "self":         { desc: "Dành cho những ai đang ở bước ngoặt cuộc đời,\ntụi mình thiết kế tên cho bạn của tương lai.\nCân bằng hài hòa họ và ấn tượng mong muốn.", points: ["Hài hòa ngữ âm giữa họ và tên mới", "Ý nghĩa phù hợp bước ngoặt cuộc đời", "Phân tích ngũ hành · số nét hanja", "Phản ánh ấn tượng và bản sắc mới"] },
+    "stage":        { desc: "Tụi mình thiết kế một nghệ danh\ndễ nhớ và dễ gọi.\nCó tính cá nhân, sức hút và dễ tìm kiếm.", points: ["Thiết kế giàu cá tính và sức hút", "Cấu trúc âm tiết dễ nhớ", "Phù hợp tìm kiếm và xây dựng thương hiệu", "Cung cấp cả hanja và ý nghĩa"] },
+    "pet":          { desc: "Tụi mình thiết kế tên cho thành viên quý giá trong gia đình bạn.\nCảm nhận Hàn Quốc đầy riêng biệt\ntrong một cái tên dễ nhớ.", points: ["Dựa trên tính cách và ngoại hình", "Gợi cảm hứng từ từ ngữ, món ăn và thiên nhiên Hàn Quốc", "Âm tiết dễ gọi", "Dễ thương · Trang trọng · Cá tính"] },
+    "foreign":      { desc: "Giữ trọn cả âm thanh lẫn ý nghĩa,\ntụi mình tạo ra những cái tên vượt qua biên giới.\nThiết kế cho sân khấu toàn cầu.", points: ["Chuyển đổi ngữ âm tự nhiên", "Tên mới từ ý nghĩa và không khí", "Tiếng Anh · Trung · Pháp và nhiều hơn", "Tên sẵn sàng cho sân khấu quốc tế"] },
+    "goods":        { desc: "Đưa cái tên đã thiết kế thành hiện thực.\nCon dấu gỗ, gỗ mun và sừng,\nbảng tên khắc tên và bộ quà tặng.", points: ["Con dấu gỗ · gỗ mun · thạch anh tím", "Bảng tên khắc tên", "Thẻ tên · gói quà tặng", "Kết nối với thiết kế tên"] },
+  },
 } satisfies Record<string, Record<CatId, { desc: string; points: string[] }>>;
 
 export const GOODS_DISCOUNT_BY_LANG: Record<string, string> = {
@@ -178,6 +187,7 @@ export const GOODS_DISCOUNT_BY_LANG: Record<string, string> = {
   ru: "10% скидка при заказе после дизайна имени",
   ar: "خصم 10% عند الطلب بعد تصميم الاسم",
   hi: "नाम डिज़ाइन के बाद ऑर्डर पर 10% छूट",
+  vi: "Giảm 10% khi đặt hàng sau khi thiết kế tên",
 };
 
 /** 사업자등록 전 — 가격 미표시, "추후 요금제 안내" 문구로 대체 (SERVICE_PRE_LAUNCH 참고) */
@@ -191,6 +201,7 @@ export const COMING_SOON_BY_LANG: Record<string, string> = {
   ru: "Цены скоро появятся",
   ar: "الأسعار قريبًا",
   hi: "मूल्य जल्द आ रहा है",
+  vi: "Bảng giá sắp công bố (Coming Soon)",
 };
 
 export const PRICE_MAP: Record<Lang, { symbol: string; amount: string }> = {
@@ -203,6 +214,7 @@ export const PRICE_MAP: Record<Lang, { symbol: string; amount: string }> = {
   ru: { symbol: "₽", amount: "720" },
   ar: { symbol: "$", amount: "7.90" },
   hi: { symbol: "₹", amount: "660" },
+  vi: { symbol: "₫", amount: "199,000" },
 };
 
 export const SUGGEST_CAT: Record<string, { label: string; id: CatId }> = {

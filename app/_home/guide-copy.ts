@@ -95,4 +95,14 @@ export const GUIDE_BY_LANG: Record<Lang, GuideCopy> = {
     ],
     cta: "अभी अपना नाम बनाएं →",
   },
+  vi: {
+    badge: "Cách sử dụng",
+    title: "Tên của bạn hoàn thành trong 3 bước",
+    steps: [
+      { icon: "✨", title: "Tạo tên", desc: "Chọn một hạng mục, AI sẽ gợi ý 3 cái tên" },
+      { icon: "💛", title: "Chọn tên", desc: "Chọn một cái tên bạn thích nhất" },
+      { icon: "🪪", title: "Nhận thẻ tên", desc: "Tạo và tải thẻ tên với tên bạn đã chọn" },
+    ],
+    cta: "Tạo tên ngay →",
+  },
 };

@@ -64,6 +64,13 @@ export const INFO_TABS_BY_LANG: Record<Lang, { id: string; label: string }[]> = 
     { id: "culture", label: "🌍 कोरियाई नाम संस्कृति" },
     { id: "tips",    label: "💡 नामकरण टिप्स" },
   ],
+  vi: [
+    { id: "rank",    label: "📊 Bảng xếp hạng tên" },
+    { id: "saju",    label: "☯ Saju · Ngũ hành" },
+    { id: "sejong",  label: "👑 Vua Sejong" },
+    { id: "culture", label: "🌍 Văn hóa tên Hàn Quốc" },
+    { id: "tips",    label: "💡 Mẹo đặt tên" },
+  ],
 };
 
 export const INFO_TABS = INFO_TABS_BY_LANG.ko;
@@ -360,6 +367,38 @@ export const INFO_CARDS_BY_LANG: Record<Lang, InfoCardSet> = {
       { title: "भविष्य के बारे में सोचें", body: "बचपन और वयस्कता दोनों में उपयुक्त नाम आदर्श है। बहुत बचकाने या किसी युग से जुड़े नाम से बचें।", highlight: "जीवन भर का नाम" },
       { title: "बहुभाषी उच्चारण जाँचें", body: "वैश्विक युग में निर्णय से पहले अंग्रेजी और चीनी में नाम का उच्चारण जाँचना उचित है।", highlight: "अंग्रेजी · चीनी · जापानी" },
       { title: "परिवार के साथ निर्णय लें", body: "अकेले चुनने की बजाय, परिवार के साथ कई उम्मीदवारों को ज़ोर से पुकारकर निर्णय लेने की सिफारिश है।", highlight: "3 उम्मीदवारों की तुलना" },
+    ],
+  },
+  vi: {
+    saju: [
+      { title: "Ngũ hành âm dương (陰陽五行)", body: "Cân bằng của năm khí: Mộc · Hỏa · Thổ · Kim · Thủy. Số nét và ngũ hành của tên phải hòa cùng lá số saju thì cái tên mới sống động.", highlight: "Mộc Hỏa Thổ Kim Thủy" },
+      { title: "Ngũ hành ngữ âm (發音五行)", body: "Khí của phụ âm đầu tên. ㄱ·ㅋ=Mộc, ㄴ·ㄹ=Hỏa, ㅇ·ㅎ=Thổ, ㅅ·ㅈ=Kim, ㅁ·ㅂ=Thủy. Cần cân bằng với ngũ hành của họ.", highlight: "Phân loại theo phụ âm đầu" },
+      { title: "Ngũ hành tự nguồn (字源五行)", body: "Khí ngũ hành nằm trong chính chữ hanja. 水 (nước)=Thủy, 木 (cây)=Mộc — ý nghĩa và ngũ hành của chữ càng khớp thì tên càng mạnh.", highlight: "Ngũ hành theo nghĩa chữ" },
+      { title: "Ngũ hành số lý (數理五行)", body: "Khí tính từ tổng số nét. Kiểm tra tổ hợp số nét của họ và tên có rơi vào số cát (吉數) không, dựa trên hệ 81 số.", highlight: "Hệ 81 số" },
+    ],
+    sejong: [
+      { title: "👑 Vua Sejong sáng tạo Hangul (1443)", body: "Vua Sejong, vị vua thứ 4 của triều Joseon, sáng tạo Hangul năm 1443. Ông đau lòng vì dân thường không học nổi chữ Hán nên không biết chữ.", highlight: "1443 Hunminjeongeum" },
+      { title: "🔬 Hệ chữ khoa học nhất thế giới", body: "Hangul gồm 14 phụ âm và 10 nguyên âm, tổng 24 chữ. Đây là hệ chữ duy nhất trên thế giới mô phỏng theo hình dạng cơ quan phát âm của con người.", highlight: "14 phụ âm + 10 nguyên âm" },
+      { title: "📜 Di sản Ký ức Thế giới UNESCO", body: "Năm 1997, bản Hunminjeongeum Haeryebon được ghi vào Danh mục Ký ức Thế giới của UNESCO — tài liệu duy nhất còn tồn tại giải thích việc sáng tạo một hệ chữ.", highlight: "UNESCO 1997" },
+      { title: "🌐 Sự ưu việt của Hangul", body: "Nhà ngôn ngữ học người Anh Geoffrey Sampson đánh giá Hangul là 'thành tựu trí tuệ vĩ đại nhất của nhân loại'. Với 24 chữ, có thể biểu đạt 11.172 âm tiết khác nhau.", highlight: "11.172 âm tiết" },
+    ],
+    rank: [
+      { title: "🏆 Bé trai số 1 · Doyun", body: "Tên bé trai được đặt nhiều nhất năm 2026. Sự hòa hợp của ánh sáng tươi (Do) và sự sung túc (Yun).", highlight: "도윤 · 道潤" },
+      { title: "🌸 Bé gái số 1 · Seoyun", body: "Tên bé gái được yêu thích nhất năm 2026. Mang điềm lành (Seo) và sự sung túc (Yun).", highlight: "서윤 · 瑞潤" },
+      { title: "📈 Từ khóa xu hướng", body: "Xu hướng tên 2026: 'Yun · Jun · Ha · Seo' là những âm tiết được dùng nhiều nhất. Tên mang cảm giác tươi sáng, cởi mở được ưa chuộng.", highlight: "Yun · Jun · Ha · Seo" },
+      { title: "🔤 Sự hồi sinh của tên thuần Hàn", body: "Các tên thuần Hàn như Haneul (bầu trời), Gaon, Bom (mùa xuân), Nuri đang tăng đều trong năm 2026.", highlight: "Haneul · Gaon · Bom" },
+    ],
+    culture: [
+      { title: "Cấu trúc tên Hàn Quốc", body: "Thông thường 1 chữ họ + 2 chữ tên = 3 chữ. Có truyền thống đặt chữ lót theo vai vế (돌림자) chung giữa anh chị em.", highlight: "1 họ + 2 tên" },
+      { title: "Văn hóa chữ Hán (hanja)", body: "Hơn 80% tên Hàn Quốc bắt nguồn từ hanja. Cùng một tên nhưng dùng hanja khác nhau thì nghĩa cũng khác.", highlight: "Dựa trên 漢字" },
+      { title: "Tên Hàn Quốc cho người nước ngoài", body: "Tụi mình phân tích ngữ âm, ý nghĩa và cảm nhận của tên gốc để thiết kế lại bằng tiếng Hàn. Không phải phiên âm đơn thuần — mà là một tên Hàn Quốc thật sự.", highlight: "Phiên âm → Nghĩa → Sáng tạo" },
+      { title: "Tên và ấn tượng đầu tiên", body: "Ở Hàn Quốc, tên ảnh hưởng lớn đến ấn tượng đầu tiên. Độ mạnh của cách phát âm, ý nghĩa hanja và số nét đều được cân nhắc.", highlight: "Tên = Ấn tượng đầu tiên" },
+    ],
+    tips: [
+      { title: "Tên dễ gọi", body: "Tên hai âm tiết dễ gọi nhất. Quá nhiều phụ âm cuối có thể nghe nặng nề, nên dùng âm tiết mở.", highlight: "2 âm tiết · âm tiết mở" },
+      { title: "Hãy nghĩ đến tương lai", body: "Tên phù hợp cả khi còn nhỏ lẫn khi trưởng thành là tốt nhất. Tránh tên quá trẻ con hoặc quá gắn với một thời đại.", highlight: "Tên dùng cả đời" },
+      { title: "Kiểm tra phát âm đa ngôn ngữ", body: "Thời đại toàn cầu, nên kiểm tra trước cách tên được phát âm trong tiếng Anh và tiếng Trung.", highlight: "Anh · Trung · Nhật" },
+      { title: "Cùng gia đình quyết định", body: "Thay vì tự chọn một mình, nên để cả gia đình cùng gọi thử vài phương án rồi quyết định.", highlight: "So sánh 3 phương án" },
     ],
   },
 };

@@ -9,7 +9,7 @@ export type CartItem = {
   description: string;
   price: number;
   quantity: number;
-  lang: "ko" | "en" | "ja" | "zh" | "es" | "ru" | "fr" | "ar" | "hi";
+  lang: "ko" | "en" | "ja" | "zh" | "es" | "ru" | "fr" | "ar" | "hi" | "vi";
   createdAt: string;
   selectedName?: string;
   selectedNameIndex?: number;

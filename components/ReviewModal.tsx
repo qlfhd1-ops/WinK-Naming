@@ -44,6 +44,26 @@ const COPY = {
     errorLogin: "Please log in first.",
     errorGeneric: "Something went wrong while submitting your review.",
   },
+  vi: {
+    title: "Viết đánh giá",
+    subtitle: "Trải nghiệm đặt tên của bạn thế nào?",
+    ratingLabel: "Đánh giá",
+    contentLabel: "Nội dung đánh giá",
+    contentPlaceholder: "Hãy chia sẻ trải nghiệm của bạn với tụi mình.",
+    displayNameLabel: "Biệt danh (tuỳ chọn)",
+    displayNamePlaceholder: "Tên hiển thị trên đánh giá",
+    countryLabel: "Quốc gia (tuỳ chọn)",
+    countryPlaceholder: "Ví dụ: Việt Nam",
+    submitBtn: "Gửi đánh giá",
+    cancelBtn: "Huỷ",
+    submitting: "Đang gửi...",
+    thanksTitle: "Cảm ơn bạn đã đánh giá!",
+    thanksBody: "Đánh giá có thể xuất hiện trên trang chính sau khi được kiểm duyệt.",
+    closeBtn: "Đóng",
+    errorContent: "Vui lòng nhập nội dung đánh giá.",
+    errorLogin: "Vui lòng đăng nhập trước.",
+    errorGeneric: "Đã có lỗi khi gửi đánh giá.",
+  },
   ja: {
     title: "レビューを投稿",
     subtitle: "今回のネーミング体験はいかがでしたか？",
@@ -202,6 +222,7 @@ export const REVIEW_BUTTON_LABEL: Record<UiLang, string> = {
   fr: "Laisser un Avis",
   ar: "أضف تقييماً",
   hi: "समीक्षा लिखें",
+  vi: "Viết đánh giá",
 };
 
 interface Props {

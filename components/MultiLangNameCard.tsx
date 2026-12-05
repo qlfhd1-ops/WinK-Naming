@@ -41,6 +41,7 @@ const MODAL_COPY: Record<string, { listen: string; global: string; korean: strin
   fr: { listen: "Écouter la prononciation", global: "Prononciation internationale", korean: "Coréen", english: "Anglais", chinese: "Chinois", japanese: "Japonais", five: "Équilibre des cinq éléments", save: "⬇ Enregistrer l'image", saving: "Enregistrement...", share: "↗ Partager", copied: "✓ Copié", close: "Fermer" },
   ar: { listen: "الاستماع إلى النطق", global: "النطق بلغات متعددة", korean: "الكورية", english: "الإنجليزية", chinese: "الصينية", japanese: "اليابانية", five: "توازن العناصر الخمسة", save: "⬇ حفظ الصورة", saving: "جارٍ الحفظ...", share: "↗ مشاركة", copied: "✓ تم النسخ", close: "إغلاق" },
   hi: { listen: "उच्चारण सुनें", global: "बहुभाषी उच्चारण", korean: "कोरियाई", english: "अंग्रेज़ी", chinese: "चीनी", japanese: "जापानी", five: "पाँच तत्वों का संतुलन", save: "⬇ इमेज सेव करें", saving: "सेव हो रहा है...", share: "↗ शेयर करें", copied: "✓ कॉपी हो गया", close: "बंद करें" },
+  vi: { listen: "Nghe cách phát âm", global: "Phát âm đa ngôn ngữ", korean: "Tiếng Hàn", english: "Tiếng Anh", chinese: "Tiếng Trung", japanese: "Tiếng Nhật", five: "Cân bằng ngũ hành", save: "⬇ Lưu ảnh", saving: "Đang lưu...", share: "↗ Chia sẻ", copied: "✓ Đã sao chép", close: "Đóng" },
 };
 
 export interface NameCardData {
